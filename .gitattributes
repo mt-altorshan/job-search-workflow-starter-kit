@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep public release bytes consistent across Windows, Linux and macOS.
+* text eol=lf

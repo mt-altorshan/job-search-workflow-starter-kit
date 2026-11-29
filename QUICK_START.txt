@@ -1,4 +1,7 @@
 JOB SEARCH WORKFLOW STARTER KIT
+English / Deutsch / العربية
+
+ENGLISH
 Instructions for getting started
 
 1. Extract Job_Search_Workflow_Starter_Kit.zip and open START_HERE.md
@@ -24,3 +27,61 @@ and permissions; the kit does not connect accounts automatically.
 
 Keep the clean starter kit shareable. Do not redistribute your filled-in
 workspace or include your personal documents in a public repository.
+
+DEUTSCH
+Anleitung zum Einstieg
+
+1. Entpacke Job_Search_Workflow_Starter_Kit.zip und öffne START_HERE.md
+   im entpackten Ordner job-search-workflow.
+
+2. Gib deinem KI-Assistenten SKILL.md, deinen eigenen Lebenslauf und
+   relevante Zeugnisse oder Referenzen, die er berücksichtigen soll.
+
+3. Kopiere den deutschen Startprompt aus START_HERE.md und füge ihn
+   in das Gespräch mit deinem Assistenten ein. Beantworte seine Fragen
+   zu deinen Fähigkeiten, Wunschorten, Gehaltsvorstellungen und
+   Arbeitsbedingungen.
+
+4. Bewahre persönliche Dokumente, den ausgefüllten Bewerbungstracker
+   und erstellte Bewerbungen in einem separaten privaten Ordner
+   außerhalb dieses Repositorys auf.
+
+Der Assistent soll dein Profil prüfen, passende Stellen vorschlagen
+und auf deine Auswahl warten, bevor er Bewerbungsunterlagen erstellt.
+Du reichst die Bewerbungen selbst ein und teilst ihm mit, was du
+tatsächlich verschickt hast.
+
+Für den Einstieg brauchst du weder Programmierkenntnisse noch eine
+spezielle Skill-Funktion. Websuche, E-Mail, Kalender und PDF-Erstellung
+hängen von den Werkzeugen und Berechtigungen deines Assistenten ab.
+Das Paket verbindet keine Konten automatisch.
+
+Teile nur ein Starterpaket ohne persönliche Daten. Veröffentliche weder deinen
+ausgefüllten Arbeitsordner noch persönliche Bewerbungsunterlagen.
+
+العربية
+تعليمات البدء
+
+1. فك ضغط ملف Job_Search_Workflow_Starter_Kit.zip وافتح START_HERE.md
+   داخل مجلد job-search-workflow الناتج عن فك الضغط.
+
+2. أعطِ مساعد الذكاء الاصطناعي ملف SKILL.md وسيرتك الذاتية، وأي شهادات
+   أو خطابات توصية ذات صلة تريد منه أخذها في الاعتبار.
+
+3. انسخ نص البدء العربي من START_HERE.md والصقه في المحادثة مع مساعدك.
+   أجب عن أسئلته بشأن مهاراتك والمدن التي تفضلها وتوقعاتك للراتب
+   وترتيبات العمل المناسبة لك.
+
+4. احتفظ بوثائقك الشخصية وسجل طلبات التوظيف الذي يحتوي على بياناتك
+   وملفات التقديم الناتجة في مجلد خاص منفصل، خارج مستودع المشروع.
+
+ينبغي للمساعد تقييم ملفك واقتراح وظائف مناسبة، ثم انتظار اختيارك
+قبل إعداد مستندات التقديم. أنت ترسل الطلبات بنفسك وتخبره بما أرسلته
+بالفعل لكي يحدّث السجل بدقة.
+
+لا تحتاج إلى معرفة بالبرمجة أو دعم خاص للمهارات للبدء. البحث على الويب
+والبريد الإلكتروني والتقويم وإنشاء ملفات PDF تعتمد على أدوات مساعدك
+والصلاحيات التي تمنحها له. هذه الحزمة لا تربط حساباتك تلقائيًا.
+
+شارك حزمة البداية النظيفة فقط. لا تشارك مجلد عملك المعبأ ببياناتك
+ولا تنشر وثائقك الشخصية في مستودع عام.

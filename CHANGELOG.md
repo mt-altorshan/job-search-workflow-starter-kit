@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.4 — Unreleased
+
+- Add German and Arabic setup instructions, launch prompts and continuation examples alongside English in START_HERE.md.
+- Include all three languages in QUICK_START.txt and link them from the README.
+- Keep text checkout line endings at LF so release checksums remain consistent on Windows, Linux and macOS.
+- Preserve candidate selection, explicit authorisation, private-workspace separation and tool-availability limits in each translation; workflow code is unchanged apart from release metadata.
+
 ## 1.0.0-rc.3 — Unreleased
 
 - Add a standalone plain-text quick start for sharing alongside the ZIP and include it in the public repository and package.

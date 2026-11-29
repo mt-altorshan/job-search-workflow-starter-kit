@@ -2,11 +2,11 @@
 
 A portable, human-in-the-loop workflow for a candidate and their AI agent. Read a CV, ask focused questions, screen real jobs against evidence, prepare selected applications, and keep a trustworthy tracker.
 
-**Release candidate: `1.0.0-rc.3`. Nothing is submitted, sent or published automatically.** This is a playbook plus a small local tracker helper, not a hosted service or an autonomous application bot. No paid API, Python library, account connector or native skill support is required to read the workflow.
+**Release candidate: `1.0.0-rc.4`. Nothing is submitted, sent or published automatically.** This is a playbook plus a small local tracker helper, not a hosted service or an autonomous application bot. No paid API, Python library, account connector or native skill support is required to read the workflow.
 
 ## Start in five minutes
 
-For four simple setup steps, read [QUICK_START.txt](QUICK_START.txt). You can also send that file alongside the ZIP.
+For four simple setup steps in **English, Deutsch or العربية**, read [QUICK_START.txt](QUICK_START.txt). You can also send that file alongside the ZIP. [START_HERE.md](START_HERE.md) includes a launch prompt and continuation examples in all three languages.
 
 1. Read [START_HERE.md](START_HERE.md).
 2. Give your agent [SKILL.md](SKILL.md) and your own CV in a **separate private workspace**.

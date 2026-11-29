@@ -1,8 +1,8 @@
 # Release candidate validation
 
-Version: **1.0.0-rc.3**. Prepared29November2026. Status: **local and unpublished**. No remote, push, public tag, GitHub release, package upload or publication job is configured. This revision adds plain-text setup instructions; workflow behaviour is unchanged.
+Version: **1.0.0-rc.4**. Prepared29November2026. This revision adds German and Arabic starter instructions and launch prompts alongside English. Workflow behaviour is unchanged. The maintainer has authorised committing and pushing this documentation update to the configured GitHub repository; the helper scripts do not publish anything. No public release tag or GitHub release is created by this update.
 
-Assessment: **ready to share and publish as a clearly labelled release candidate**, subject to maintainer approval. The five practical review concerns have been addressed without dependencies, extra skills or a new persistence layer. Remote cross-platform CI and an optional live agent pilot remain unverified; they are checks for broader confidence, not reasons to withhold this honestly described starter kit.
+Assessment: **ready to share as a clearly labelled release candidate**. The five practical review concerns have been addressed without dependencies, extra skills or a new persistence layer. Remote cross-platform CI and an optional live agent pilot remain unverified in this report; they are checks for broader confidence, not reasons to withhold this honestly described starter kit.
 
 ## Actual local results
 
