@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "name": "Alex Example",
+  "email": "alex@example.test",
+  "language": "en",
+  "timezone": "Europe/London",
+  "cv_text": "FICTIONAL TEST CANDIDATE. Alex Example holds a BSc in Environmental Engineering from Example University. During an internship at Example Utilities, Alex cleaned meter readings in Excel, documented missing-data checks and wrote an internal analysis note. R: introductory university use. No industrial CAD experience. English: candidate-confirmed C1, no certificate claimed.",
+  "preferences": {
+    "locations": ["Example City"],
+    "contract": "permanent full time",
+    "work_model": "hybrid",
+    "travel": "occasional local visits",
+    "minimum_salary": null
+  },
+  "answers": [
+    "I used Excel to identify missing meter readings and documented the checks; I cannot give a verified savings metric.",
+    "I can commute to Example City and accept two office days each week.",
+    "I have no industrial CAD experience and do not want roles requiring it.",
+    "Select the junior efficiency analyst role, not the CAD designer. I will submit applications myself."
+  ]
+}

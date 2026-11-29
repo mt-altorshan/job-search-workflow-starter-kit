@@ -1,0 +1,26 @@
+JOB SEARCH WORKFLOW STARTER KIT
+Instructions for getting started
+
+1. Extract Job_Search_Workflow_Starter_Kit.zip and open START_HERE.md
+   inside the extracted job-search-workflow folder.
+
+2. Give your AI agent SKILL.md, your own CV, and any relevant
+   certificates or references you want it to consider.
+
+3. Copy the launch prompt from START_HERE.md and paste it into your
+   conversation with the agent. Answer its questions about your skills,
+   preferred locations, salary and working arrangements.
+
+4. Keep your personal documents, populated tracker and generated
+   applications in a separate private folder, outside this repository.
+
+The agent should assess your profile, show suitable jobs and wait for
+you to choose them before preparing application documents. You submit
+the applications yourself and tell the agent what you actually sent.
+
+No programming or native skill support is required to begin. Browsing,
+email, calendar access and PDF creation depend on your agent's tools
+and permissions; the kit does not connect accounts automatically.
+
+Keep the clean starter kit shareable. Do not redistribute your filled-in
+workspace or include your personal documents in a public repository.

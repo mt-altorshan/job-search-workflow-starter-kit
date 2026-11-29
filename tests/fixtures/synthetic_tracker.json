@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1",
+  "updated_at": null,
+  "vacancies": [
+    {
+      "id": "V1",
+      "employer": "Example Utilities",
+      "title": "Junior Efficiency Analyst",
+      "reference": "DEMO-101",
+      "worksite": "Example City",
+      "url": "https://careers.example.test/demo-101",
+      "equivalent_ids": ["V2"],
+      "checked_at": "2027-01-04",
+      "requirements": [{"text": "Engineering degree and spreadsheet analysis", "level": "mandatory", "evidence": [{"type": "document", "source": "Synthetic CV: Environmental Engineering BSc and Excel internship", "date": "2027-01-04"}]}],
+      "eligibility": "recommend",
+      "decision": "shown",
+      "working_model": "Synthetic advert: two office days per week",
+      "contract": "Synthetic advert: permanent full time",
+      "weekly_hours": 37.5,
+      "travel": "Occasional local visits",
+      "notes": "FICTIONAL vacancy; no live employer or availability claim."
+    },
+    {
+      "id": "V2",
+      "employer": "Example Utilities via Example Recruitment",
+      "title": "Efficiency Analyst - equivalent advert",
+      "reference": "DEMO-ALIAS",
+      "worksite": "Example City",
+      "url": "https://recruitment.example.test/demo-alias",
+      "equivalent_ids": [],
+      "checked_at": "2027-01-04",
+      "requirements": [],
+      "eligibility": "clarify",
+      "decision": "shown",
+      "notes": "Synthetic scenario explicitly confirms this is the same client vacancy as V1."
+    },
+    {
+      "id": "V3",
+      "employer": "Example Design",
+      "title": "Industrial CAD Designer",
+      "reference": "DEMO-202",
+      "worksite": "Example City",
+      "url": "https://design.example.test/demo-202",
+      "equivalent_ids": [],
+      "checked_at": "2027-01-04",
+      "requirements": [{"text": "Industrial CAD experience", "level": "mandatory", "evidence": []}],
+      "eligibility": "drop",
+      "decision": "skipped"
+    }
+  ],
+  "applications": [],
+  "events": [],
+  "actions": []
+}
