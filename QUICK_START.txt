@@ -4,8 +4,9 @@ English / Deutsch / العربية
 ENGLISH
 Instructions for getting started
 
-1. Extract Job_Search_Workflow_Starter_Kit.zip and open START_HERE.md
-   inside the extracted job-search-workflow folder.
+1. Download the ZIP using the link in README.md or GitHub's
+   Code > Download ZIP menu, or use the ZIP shared with you. Extract it
+   and open START_HERE.md inside the extracted folder; its name may vary.
 
 2. Give your AI agent SKILL.md, your own CV, and any relevant
    certificates or references you want it to consider.
@@ -31,8 +32,10 @@ workspace or include your personal documents in a public repository.
 DEUTSCH
 Anleitung zum Einstieg
 
-1. Entpacke Job_Search_Workflow_Starter_Kit.zip und öffne START_HERE.md
-   im entpackten Ordner job-search-workflow.
+1. Lade das ZIP über den Link in README.md oder auf GitHub über
+   Code > Download ZIP herunter, oder verwende ein geteiltes ZIP.
+   Entpacke es und öffne START_HERE.md im entpackten Ordner.
+   Dessen Name kann je nach Download variieren.
 
 2. Gib deinem KI-Assistenten SKILL.md, deinen eigenen Lebenslauf und
    relevante Zeugnisse oder Referenzen, die er berücksichtigen soll.
@@ -62,8 +65,9 @@ ausgefüllten Arbeitsordner noch persönliche Bewerbungsunterlagen.
 العربية
 تعليمات البدء
 
-1. فك ضغط ملف Job_Search_Workflow_Starter_Kit.zip وافتح START_HERE.md
-   داخل مجلد job-search-workflow الناتج عن فك الضغط.
+1. نزّل ملف ZIP من الرابط في README.md أو من قائمة
+   Code > Download ZIP على GitHub، أو استخدم الملف المرسل إليك.
+   فك الضغط وافتح START_HERE.md داخل المجلد الناتج؛ قد يختلف اسمه.
 
 2. أعطِ مساعد الذكاء الاصطناعي ملف SKILL.md وسيرتك الذاتية، وأي شهادات
    أو خطابات توصية ذات صلة تريد منه أخذها في الاعتبار.

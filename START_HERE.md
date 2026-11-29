@@ -8,7 +8,7 @@ This is a reusable, human-in-the-loop AI job-search workflow. The agent helps as
 
 ## The easiest way to start
 
-1. Extract the starter-kit ZIP and open this `START_HERE.md` file.
+1. Download the ZIP using the link in `README.md` or GitHub's **Code → Download ZIP**, or use the ZIP shared with you. Extract it and open this `START_HERE.md` file. The extracted folder name may vary.
 2. Give your AI agent `SKILL.md`, your own CV, and any relevant certificates or references. The single `SKILL.md` file is sufficient to begin; it does not require a particular AI product.
 3. Copy the launch prompt below and paste it into your conversation with the agent.
 4. Keep your personal documents, populated tracker and generated applications in a separate private folder, outside this repository.
@@ -55,7 +55,7 @@ Dieses Starterpaket hilft dir, mit einem KI-Assistenten deine eigene Stellensuch
 
 ### In vier Schritten starten
 
-1. Entpacke die ZIP-Datei und öffne `START_HERE.md`.
+1. Lade das ZIP über den Link in `README.md` oder über **Code → Download ZIP** auf GitHub herunter, oder verwende ein geteiltes ZIP. Entpacke es und öffne `START_HERE.md`; der Ordnername kann variieren.
 2. Gib deinem KI-Assistenten `SKILL.md`, deinen eigenen Lebenslauf und relevante Zeugnisse oder Referenzen. Zum Einstieg reicht ein Assistent, der diese Datei lesen kann; eine spezielle Skill-Funktion ist nicht erforderlich.
 3. Kopiere den folgenden Startprompt in das Gespräch mit deinem Assistenten.
 4. Bewahre persönliche Dokumente, den ausgefüllten Tracker und erstellte Bewerbungsunterlagen in einem separaten privaten Ordner außerhalb dieses Repositorys auf.
@@ -86,7 +86,7 @@ Die optionale lokale Einrichtung steht in [docs/INSTALLATION.md](docs/INSTALLATI
 
 ### ابدأ بأربع خطوات
 
-1. فك ضغط ملف ZIP وافتح `START_HERE.md`.
+1. نزّل ملف ZIP من رابط `README.md` أو عبر **Code → Download ZIP** على GitHub، أو استخدم الملف المرسل إليك. فك الضغط وافتح `START_HERE.md`؛ قد يختلف اسم المجلد الناتج.
 2. أعطِ مساعدك ملف `SKILL.md` وسيرتك الذاتية والشهادات أو خطابات التوصية ذات الصلة. يكفي أن يتمكن المساعد من قراءة الملف؛ لا تحتاج إلى ميزة خاصة لتثبيت المهارات.
 3. انسخ نص البدء أدناه والصقه في محادثتك مع المساعد.
 4. احتفظ بوثائقك الشخصية وسجل طلباتك المعبأ ببياناتك وملفات التقديم في مجلد خاص منفصل، خارج مستودع المشروع.

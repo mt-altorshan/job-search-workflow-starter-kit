@@ -1,6 +1,6 @@
 # Release candidate validation
 
-Version: **1.0.0-rc.4**. Prepared29November2026. This revision adds German and Arabic starter instructions and launch prompts alongside English. Workflow behaviour is unchanged. The maintainer has authorised committing and pushing this documentation update to the configured GitHub repository; the helper scripts do not publish anything. No public release tag or GitHub release is created by this update.
+Version: **1.0.0-rc.5**. Prepared29November2026. This revision adds a prominent GitHub ZIP-download link and German and Arabic README sections alongside English. Setup instructions now cover variable folder names from GitHub source downloads and shared release ZIPs. Workflow behaviour is unchanged. The maintainer has authorised documentation updates to the configured GitHub repository; the helper scripts do not publish anything. No public release tag or GitHub release is created by this update.
 
 Assessment: **ready to share as a clearly labelled release candidate**. The five practical review concerns have been addressed without dependencies, extra skills or a new persistence layer. Remote cross-platform CI and an optional live agent pilot remain unverified in this report; they are checks for broader confidence, not reasons to withhold this honestly described starter kit.
 

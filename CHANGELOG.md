@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.5 — Unreleased
+
+- Add a prominent GitHub ZIP-download link and English, German and Arabic sections to the repository README.
+- Explain both GitHub source downloads and shared release ZIPs without assuming a fixed extracted folder name.
+- Keep generated ZIPs outside the tracked public source; no workflow behaviour changes.
+
 ## 1.0.0-rc.4 — Unreleased
 
 - Add German and Arabic setup instructions, launch prompts and continuation examples alongside English in START_HERE.md.
