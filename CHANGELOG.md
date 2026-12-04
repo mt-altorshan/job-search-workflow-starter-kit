@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.6 — Unreleased
+
+- Record the verified six-job rc.5 CI pass and the subsequent macOS hosted-runner capacity failure; do not claim remote validation of rc.6.
+- Document a single-agent offline synthetic pilot, including unresolved eligibility, review-only drafts, duplicate receipts and scheduled-versus-completed interviews.
+- Use forward slashes for Git's per-command safe.directory setting so release audits also work in Windows checkouts owned by a different account.
+- Regenerate the public allow-list, package manifest and checksums; retain release-candidate status pending validation of the final revision.
+
 ## 1.0.0-rc.5 — Unreleased
 
 - Add a prominent GitHub ZIP-download link and English, German and Arabic sections to the repository README.

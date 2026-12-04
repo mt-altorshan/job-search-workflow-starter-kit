@@ -15,6 +15,7 @@
   "docs/WORKFLOW.md",
   "docs/INSTALLATION.md",
   "docs/TRACKER_SCHEMA.md",
+  "docs/PILOT_REPORT.md",
   "scripts/workspace.py",
   "scripts/release.py",
   "scripts/clean_room.py",

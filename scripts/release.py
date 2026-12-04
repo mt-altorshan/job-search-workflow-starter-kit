@@ -10,7 +10,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-rc.5"
+VERSION = "1.0.0-rc.6"
 GENERATED = ["package_manifest.json", "SHA256SUMS"]
 
 
@@ -80,12 +80,14 @@ def audit(root=ROOT):
         findings.append(".gitignore is not the generated deny-by-default allow-list")
     # Only inspect an exact local repository, never search a containing home repo.
     if (root / ".git").exists():
-        result = subprocess.run(["git", "-c", "safe.directory=" + str(root), "-C", str(root), "ls-files", "-z"], capture_output=True, check=True)
+        # Git matches safe.directory using forward slashes, including on Windows.
+        git = ["git", "-c", "safe.directory=" + root.as_posix(), "-C", str(root)]
+        result = subprocess.run(git + ["ls-files", "-z"], capture_output=True, check=True)
         tracked = set(result.stdout.decode("utf-8").split("\x00")) - {""}
         findings.extend("Unexpected tracked file: " + n for n in sorted(tracked - set(names) - set(GENERATED)))
         # A clean working file can still hide a previously staged private version.
         for n in sorted(tracked & (set(names) | set(GENERATED))):
-            staged = subprocess.run(["git", "-c", "safe.directory=" + str(root), "-C", str(root), "show", ":" + n], capture_output=True, check=True)
+            staged = subprocess.run(git + ["show", ":" + n], capture_output=True, check=True)
             findings.extend(content_findings("staged " + n, staged.stdout))
     if findings:
         raise ValueError("\n".join(findings))

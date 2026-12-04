@@ -8,7 +8,7 @@
 
 A portable, human-in-the-loop workflow for a candidate and their AI agent. Read a CV, ask focused questions, screen real jobs against evidence, prepare selected applications, and keep a trustworthy tracker.
 
-**Release candidate: `1.0.0-rc.5`. Nothing is submitted, sent or published automatically.** This is a playbook plus a small local tracker helper, not a hosted service or an autonomous application bot. No paid API, Python library, account connector or native skill support is required to read the workflow.
+**Release candidate: `1.0.0-rc.6`. Nothing is submitted, sent or published automatically.** This is a playbook plus a small local tracker helper, not a hosted service or an autonomous application bot. No paid API, Python library, account connector or native skill support is required to read the workflow.
 
 ## Start in five minutes
 
@@ -85,7 +85,7 @@ python scripts/clean_room.py
 
 It exercises intake evidence, research, selection, review drafts, simulated user-confirmed submission, reconciliation, equivalence, interview/offer/closure events, follow-up suppression and backups. It does **not** prove that an LLM reasons correctly, that live jobs are open, that credentials work or that PDF layout is correct. Those require a separately authorised live pilot.
 
-CI defines Windows, Ubuntu and macOS tests on Python3.10 and3.12. Defining that matrix does not mean its remote runs have happened. See [RELEASE_REPORT.md](RELEASE_REPORT.md) for actual local results and limitations.
+CI tests Windows, Ubuntu and macOS on Python3.10 and3.12. [Run #3](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/46300856157) passed all six jobs on the previous rc.5 commit. [Run #4](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47232930071) passed Windows and Ubuntu, but both macOS jobs were cancelled before any steps ran because hosted runners were unavailable. These runs do not validate the rc.6 changes. See [RELEASE_REPORT.md](RELEASE_REPORT.md) for evidence and the [offline agent pilot](docs/PILOT_REPORT.md) for its scope and limits.
 
 ## Installation and configuration
 
@@ -99,7 +99,7 @@ CI defines Windows, Ubuntu and macOS tests on Python3.10 and3.12. Defining that 
 
 Ein übertragbarer Arbeitsablauf für deine Stellensuche mit einem KI-Assistenten: Lebenslauf auswerten, gezielte Fragen beantworten, echte Stellen anhand belegter Kenntnisse prüfen, ausgewählte Bewerbungen vorbereiten und einen verlässlichen Bewerbungstracker führen.
 
-**Release Candidate: `1.0.0-rc.5`. Bewerbungen, Nachrichten und Veröffentlichungen erfolgen nicht automatisch.** Das Paket besteht aus einer Anleitung und einem kleinen lokalen Tracker-Helfer. Es ist kein gehosteter Dienst und kein autonomer Bewerbungsbot. Zum Lesen der Anleitung brauchst du weder eine kostenpflichtige API noch Python-Bibliotheken, verbundene Konten oder eine spezielle Skill-Funktion.
+**Release Candidate: `1.0.0-rc.6`. Bewerbungen, Nachrichten und Veröffentlichungen erfolgen nicht automatisch.** Das Paket besteht aus einer Anleitung und einem kleinen lokalen Tracker-Helfer. Es ist kein gehosteter Dienst und kein autonomer Bewerbungsbot. Zum Lesen der Anleitung brauchst du weder eine kostenpflichtige API noch Python-Bibliotheken, verbundene Konten oder eine spezielle Skill-Funktion.
 
 ### In fünf Minuten starten
 
@@ -165,7 +165,7 @@ Code, Vorlagen und Anleitung stehen unter [MIT](LICENSE). Persönliche Bewerbung
 
 سير عمل يمكنك استخدامه مع مساعد ذكاء اصطناعي لإدارة بحثك عن عمل: قراءة سيرتك الذاتية، وطرح أسئلة محددة، والتحقق من وظائف حقيقية بناءً على مؤهلاتك المثبتة، وتجهيز الطلبات التي تختارها، والحفاظ على سجل موثوق.
 
-**نسخة مرشحة للإصدار: `1.0.0-rc.5`. لا تُرسل الطلبات أو الرسائل ولا تُنشر الملفات تلقائيًا.** هذه الحزمة دليل عمل مع أداة محلية صغيرة لسجل الطلبات، وليست خدمة مستضافة أو روبوتًا يقدم للوظائف تلقائيًا. قراءة الدليل لا تتطلب واجهة برمجة مدفوعة أو مكتبات Python إضافية أو ربط حسابات أو دعمًا خاصًا للمهارات.
+**نسخة مرشحة للإصدار: `1.0.0-rc.6`. لا تُرسل الطلبات أو الرسائل ولا تُنشر الملفات تلقائيًا.** هذه الحزمة دليل عمل مع أداة محلية صغيرة لسجل الطلبات، وليست خدمة مستضافة أو روبوتًا يقدم للوظائف تلقائيًا. قراءة الدليل لا تتطلب واجهة برمجة مدفوعة أو مكتبات Python إضافية أو ربط حسابات أو دعمًا خاصًا للمهارات.
 
 ### ابدأ خلال خمس دقائق
 
