@@ -2,90 +2,77 @@ JOB SEARCH WORKFLOW STARTER KIT
 English / Deutsch / العربية
 
 ENGLISH
-Instructions for getting started
 
-1. Download the ZIP using the link in README.md or GitHub's
-   Code > Download ZIP menu, or use the ZIP shared with you. Extract it
-   and open START_HERE.md inside the extracted folder; its name may vary.
+1. Unzip the kit. Open a new chat with your usual AI assistant.
+2. Attach SKILL.md and your CV. You can add relevant certificates or
+   references. If you have no CV, say so. The assistant can interview
+   you and write a first draft for you to check.
+3. Copy this into the chat:
 
-2. Give your AI agent SKILL.md, your own CV, and any relevant
-   certificates or references you want it to consider.
+   Read SKILL.md and help me find work. Look at what I share, then ask
+   me a few questions at a time about my experience and what I want.
+   Show me suitable jobs and wait for me to choose before you draft
+   any applications. Tell me which tools you can use.
 
-3. Copy the launch prompt from START_HERE.md and paste it into your
-   conversation with the agent. Answer its questions about your skills,
-   preferred locations, salary and working arrangements.
+4. Answer the questions, pick jobs from the list, and review the CV,
+   cover letter, and any email draft for each job you choose. Apply
+   yourself, then tell the assistant what you sent so it can update
+   your application list.
 
-4. Keep your personal documents, populated tracker and generated
-   applications in a separate private folder, outside this repository.
-
-The agent should assess your profile, show suitable jobs and wait for
-you to choose them before preparing application documents. You submit
-the applications yourself and tell the agent what you actually sent.
-
-No programming or native skill support is required to begin. Browsing,
-email, calendar access and PDF creation depend on your agent's tools
-and permissions; the kit does not connect accounts automatically.
-
-Keep the clean starter kit shareable. Do not redistribute your filled-in
-workspace or include your personal documents in a public repository.
+The assistant offers optional email and calendar access at the start.
+You can skip either and share replies or add reminders yourself.
+If you can’t attach files, paste the text of SKILL.md into the chat.
+Keep your own files in a private folder separate from the kit. Open
+START_HERE.md for examples of what to ask, including how to plan
+follow-ups, set calendar reminders, and check replies and interviews.
 
 DEUTSCH
-Anleitung zum Einstieg
 
-1. Lade das ZIP über den Link in README.md oder auf GitHub über
-   Code > Download ZIP herunter, oder verwende ein geteiltes ZIP.
-   Entpacke es und öffne START_HERE.md im entpackten Ordner.
-   Dessen Name kann je nach Download variieren.
+1. Entpacke die ZIP-Datei und öffne einen neuen Chat mit deinem
+   KI-Assistenten.
+2. Hänge SKILL.md und deinen Lebenslauf an. Relevante Zeugnisse oder
+   Referenzen kannst du ergänzen. Sag es, wenn du noch keinen Lebenslauf
+   hast. Der Assistent kann dich befragen und einen Entwurf erstellen.
+3. Kopiere diesen Text in den Chat:
 
-2. Gib deinem KI-Assistenten SKILL.md, deinen eigenen Lebenslauf und
-   relevante Zeugnisse oder Referenzen, die er berücksichtigen soll.
+   Lies SKILL.md und hilf mir bei meiner Stellensuche. Schau dir an,
+   was ich dir gebe. Stelle mir jeweils ein paar Fragen zu meiner
+   Erfahrung und meinen Wünschen. Zeig mir passende Stellen und warte
+   auf meine Auswahl, bevor du Bewerbungen vorbereitest. Sag mir,
+   welche Werkzeuge du nutzen kannst.
 
-3. Kopiere den deutschen Startprompt aus START_HERE.md und füge ihn
-   in das Gespräch mit deinem Assistenten ein. Beantworte seine Fragen
-   zu deinen Fähigkeiten, Wunschorten, Gehaltsvorstellungen und
-   Arbeitsbedingungen.
+4. Beantworte die Fragen, wähle Stellen aus und prüfe Lebenslauf,
+   Anschreiben und gegebenenfalls den E-Mail-Entwurf für jede Stelle.
+   Bewirb dich selbst und sag dem Assistenten, was du abgeschickt hast,
+   damit er deine Bewerbungsliste aktualisieren kann.
 
-4. Bewahre persönliche Dokumente, den ausgefüllten Bewerbungstracker
-   und erstellte Bewerbungen in einem separaten privaten Ordner
-   außerhalb dieses Repositorys auf.
-
-Der Assistent soll dein Profil prüfen, passende Stellen vorschlagen
-und auf deine Auswahl warten, bevor er Bewerbungsunterlagen erstellt.
-Du reichst die Bewerbungen selbst ein und teilst ihm mit, was du
-tatsächlich verschickt hast.
-
-Für den Einstieg brauchst du weder Programmierkenntnisse noch eine
-spezielle Skill-Funktion. Websuche, E-Mail, Kalender und PDF-Erstellung
-hängen von den Werkzeugen und Berechtigungen deines Assistenten ab.
-Das Paket verbindet keine Konten automatisch.
-
-Teile nur ein Starterpaket ohne persönliche Daten. Veröffentliche weder deinen
-ausgefüllten Arbeitsordner noch persönliche Bewerbungsunterlagen.
+Der Assistent bietet am Anfang E-Mail- und Kalenderzugriff an. Beides
+ist freiwillig. Du kannst Antworten teilen und Termine selbst eintragen.
+Falls du keine Dateien anhängen kannst, kopiere den Text aus SKILL.md
+in den Chat. Bewahre deine Dateien privat und getrennt vom Starterpaket
+auf. In START_HERE.md findest du Beispiele für Nachfragen, Erinnerungen
+im Kalender sowie die Übersicht über Antworten und Gesprächstermine.
 
 العربية
-تعليمات البدء
 
-1. نزّل ملف ZIP من الرابط في README.md أو من قائمة
-   Code > Download ZIP على GitHub، أو استخدم الملف المرسل إليك.
-   فك الضغط وافتح START_HERE.md داخل المجلد الناتج؛ قد يختلف اسمه.
+1. فكّ ضغط الحزمة وافتح محادثة جديدة مع مساعد الذكاء الاصطناعي الذي تستخدمه.
+2. أرفق ملف SKILL.md وسيرتك الذاتية. يمكنك إضافة الشهادات أو التوصيات
+   ذات الصلة. إذا لم تكن لديك سيرة ذاتية، أخبر المساعد بذلك. يمكنه أن
+   يسألك عن خبرتك ويعدّ مسودة أولى لتراجعها.
+3. انسخ هذا النص في المحادثة:
 
-2. أعطِ مساعد الذكاء الاصطناعي ملف SKILL.md وسيرتك الذاتية، وأي شهادات
-   أو خطابات توصية ذات صلة تريد منه أخذها في الاعتبار.
+   اقرأ ملف SKILL.md وساعدني في البحث عن عمل. اطّلع على ما أشاركه معك،
+   ثم اسألني على دفعات قصيرة عن خبرتي وما أبحث عنه. اعرض عليّ الوظائف
+   المناسبة وانتظر اختياري قبل إعداد أي طلب. أخبرني بالأدوات التي يمكنك
+   استخدامها.
 
-3. انسخ نص البدء العربي من START_HERE.md والصقه في المحادثة مع مساعدك.
-   أجب عن أسئلته بشأن مهاراتك والمدن التي تفضلها وتوقعاتك للراتب
-   وترتيبات العمل المناسبة لك.
+4. أجب عن الأسئلة واختر الوظائف وراجع السيرة الذاتية ورسالة التقديم
+   ومسودة البريد إن وجدت لكل وظيفة اخترتها. قدّم الطلب بنفسك ثم أخبر
+   المساعد بما أرسلته ليحدّث سجل طلباتك.
 
-4. احتفظ بوثائقك الشخصية وسجل طلبات التوظيف الذي يحتوي على بياناتك
-   وملفات التقديم الناتجة في مجلد خاص منفصل، خارج مستودع المشروع.
-
-ينبغي للمساعد تقييم ملفك واقتراح وظائف مناسبة، ثم انتظار اختيارك
-قبل إعداد مستندات التقديم. أنت ترسل الطلبات بنفسك وتخبره بما أرسلته
-بالفعل لكي يحدّث السجل بدقة.
-
-لا تحتاج إلى معرفة بالبرمجة أو دعم خاص للمهارات للبدء. البحث على الويب
-والبريد الإلكتروني والتقويم وإنشاء ملفات PDF تعتمد على أدوات مساعدك
-والصلاحيات التي تمنحها له. هذه الحزمة لا تربط حساباتك تلقائيًا.
-
-شارك حزمة البداية النظيفة فقط. لا تشارك مجلد عملك المعبأ ببياناتك
-ولا تنشر وثائقك الشخصية في مستودع عام.
+في البداية، يعرض المساعد خيار ربط البريد والتقويم. يمكنك تخطي أي منهما
+ومشاركة الردود أو إضافة التذكيرات بنفسك.
+إذا لم تستطع إرفاق الملفات، انسخ محتوى SKILL.md إلى المحادثة. احتفظ
+بملفاتك في مجلد خاص منفصل عن الحزمة. تجد في START_HERE.md أمثلة لما
+يمكنك طلبه، مثل متابعة الطلبات وإضافة تذكيرات إلى التقويم ومراجعة الردود
+ومواعيد المقابلات.

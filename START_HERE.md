@@ -1,112 +1,93 @@
-# Shareable AI job search starter kit
+# Start your job search
 
 [English](#english) · [Deutsch](#deutsch) · [العربية](#العربية)
 
 ## English
 
-This is a reusable, human-in-the-loop AI job-search workflow. The agent helps assess your evidence, find jobs, prepare selected applications and maintain your own tracker. You decide which jobs to pursue and submit applications yourself.
+### Open a chat and share what you have
 
-## The easiest way to start
+Unzip the kit and open a new chat with your AI assistant. Attach [SKILL.md](SKILL.md) and your CV. You can add a relevant certificate, reference, or past application. If you don’t have a CV, tell the assistant. It can ask questions about your work, studies, projects, or volunteering and write a first draft for you to check. If the chat can’t accept files, paste in the text of `SKILL.md` and the information you want to share.
 
-1. Download the ZIP using the link in `README.md` or GitHub's **Code → Download ZIP**, or use the ZIP shared with you. Extract it and open this `START_HERE.md` file. The extracted folder name may vary.
-2. Give your AI agent `SKILL.md`, your own CV, and any relevant certificates or references. The single `SKILL.md` file is sufficient to begin; it does not require a particular AI product.
-3. Copy the launch prompt below and paste it into your conversation with the agent.
-4. Keep your personal documents, populated tracker and generated applications in a separate private folder, outside this repository.
-
-Answer the agent's initial questions. It should assess your evidence and preferences before recommending jobs. Choose from its shortlist before it creates application documents. If your agent cannot access local files, upload the documents and ask for downloadable outputs.
-
-**Copy this prompt:**
-
-> Read the attached SKILL.md and use it to run my own job search. First read my CV and the evidence I provide. If I already have a tracker or application folders, inspect and preserve them; otherwise create a fresh tracker and an organised workspace. Tell me which tools you can actually use. Assess my strengths and gaps, then ask me focused questions in small batches about my skills, examples, locations, salary, work model, availability and exclusions. Challenge weak assumptions without inventing experience. Once we have the essential answers, show me a verified shortlist ranked by evidenced suitability and explain any eligibility questions. Do not create applications until I select jobs. After selection, recheck the adverts and produce carefully tailored, visually checked documents. I will submit them and tell you what I sent; then reconcile the submissions, update the tracker once, archive finished folders and prepare unsent follow-ups if I opt in. Never send emails, submit applications, sign documents or accept an offer for me without explicit authorisation. Save enough state that I can resume with you or another agent.
-
-## Optional local setup
-
-If your agent can run Python3.10 or later:
+**Copy this into the chat:**
 
 ```text
-python scripts/workspace.py init --root "/path/to/my-job-search"
-python scripts/workspace.py validate --root "/path/to/my-job-search"
-python scripts/workspace.py summary --root "/path/to/my-job-search"
+Read SKILL.md and help me find work. Look at what I share, then ask me a few
+questions at a time about my experience and what I want. Show me suitable
+jobs and wait for me to choose before you draft any applications. Tell me
+which tools you can use.
 ```
 
-Windows example: replace the root with a folder such as `C:\Users\YourName\Documents\MyJobSearch`. These commands are examples, not a requirement to use that operating system. Initialisation creates an empty JSON tracker and preferences file; it does not search or apply on its own.
+The assistant will ask whether you want to connect email for job replies and Google Calendar to check availability. You can skip either. It needs your permission to create, move, or cancel a private reminder. You can always paste replies and enter reminders yourself.
 
-## How to continue
+### What to ask at each step
 
-- **Find jobs:** “Find up to ten suitable new jobs under my saved preferences. Check current employer adverts and my history; don't pad the list.”
-- **Prepare selected jobs:** “Prepare roles 2, 4 and 7. Keep unresolved eligibility questions separate. Follow my CV reference and certificate order.”
-- **Record submissions:** “I submitted 2 and 4 today; 7 failed at the portal. For 2 I entered [salary/location]. Update the tracker, preserve submitted versions and archive only completed work.”
-- **Review the week:** “Review replies and deadlines, then compare application cohorts of similar ages. What produced suitable interviews? What should change?”
-- **Switch agents:** “Read SKILL.md, my verified profile/preferences, tracker, recent events and session notes. Tell me the current state and continue the next authorised task.”
+1. **Talk about what you want.** “Ask me three or four questions at a time. Help me explain what I did at work, in a course, on a project, or while volunteering. Ask where I can work, what hours and pay I need, and what I want to avoid. Ask again if an answer is unclear.”
+2. **Get a list of jobs.** “Find up to five suitable jobs based on my answers. Give me the employer, location, a link, why each job fits, and anything I need to check. If you can’t browse, ask me to paste in adverts.”
+3. **Choose and prepare.** “I’m interested in jobs 2 and 4. Check whether they’re still open if you can. Draft a CV and cover letter for each job, and an email if the employer accepts applications by email. Flag any claim I need to confirm. Suggest a private folder with one subfolder per job.”
+4. **Record what you sent.** “I applied for job 2 today and got a receipt. The upload for job 4 failed. Add job 2 to my application list and keep the versions I sent. Leave job 4 ready to retry.” If you already keep a list or spreadsheet, ask the assistant to use it.
+5. **Plan a follow-up.** “The employer said I should hear by Friday. Draft an email I can review if there’s still no reply after that. Suggest a time to review it.” If you want a private reminder, add: “If you have permission to use my Google Calendar, check for conflicts and add the reminder without guests. Otherwise, give me the date, time, and text to add myself.”
+6. **Check what’s new.** “What needs my attention this week? Use the replies I share to update my application list. Flag interviews, deadlines, requests for documents, rejections, and offers. Check whether any planned follow-up reminder needs to change or be cancelled.” With email access you’ve approved, the assistant checks for new job replies when you resume or ask for a review, and tells you what changed.
 
-## What tools affect
+Review and send your own applications and emails. Keep your original documents and use a private folder outside the kit for your CV, application drafts, and tracker. If the assistant can’t save files there, ask for a download or copy the text yourself. Share only relevant information and keep passwords, login codes, and ID numbers private.
 
-A text-only agent can assess uploaded material, ask questions, draft documents and maintain a text/JSON tracker. Live vacancy verification requires browsing; polished PDFs require file/rendering tools; email/calendar operations require your connected account and appropriate authorisation. Uploading this kit does not connect any of those services or create background automations.
-
-For Codex installation on Windows, Linux or macOS, follow [docs/INSTALLATION.md](docs/INSTALLATION.md). Other agents can simply read `SKILL.md`; account access and file capabilities are not bundled.
-
-The helper now enforces schema1.1. Keep candidate work outside this public repository. For existing trackers preserve the original and deliberately map its fields; the helper does not silently migrate incomplete bootstrap data. See [docs/TRACKER_SCHEMA.md](docs/TRACKER_SCHEMA.md) for safe updates and recovery.
-
-This kit contains no personal CV, certificates, email addresses, application history, salary figures or location preferences belonging to its original creator. Keep your populated workspace private. Review what you share with any AI service.
+To pick up later, say: “Read my saved preferences and application list. Tell me where I left off and what is due next.” Background inbox checks need a separate setup. [Optional tracker and tool setup](docs/INSTALLATION.md)
 
 ## Deutsch
 
-Dieses Starterpaket hilft dir, mit einem KI-Assistenten deine eigene Stellensuche zu organisieren. Der Assistent bewertet deine belegten Kenntnisse, sucht passende Stellen, erstellt Unterlagen für ausgewählte Bewerbungen und pflegt deinen Bewerbungstracker. Du entscheidest, welche Stellen du verfolgen möchtest, und reichst die Bewerbungen selbst ein.
+### Öffne einen Chat und teile, was du hast
 
-### In vier Schritten starten
+Entpacke das Paket und öffne einen neuen Chat mit deinem KI-Assistenten. Hänge [SKILL.md](SKILL.md) und deinen Lebenslauf an. Du kannst ein relevantes Zeugnis, eine Referenz oder eine frühere Bewerbung ergänzen. Sag es dem Assistenten, wenn du noch keinen Lebenslauf hast. Er kann dich nach Arbeit, Studium, Ausbildung, Projekten oder Ehrenamt fragen und einen ersten Entwurf zur Prüfung erstellen. Wenn du keine Dateien anhängen kannst, kopiere den Text aus `SKILL.md` und die Angaben, die du teilen möchtest, in den Chat.
 
-1. Lade das ZIP über den Link in `README.md` oder über **Code → Download ZIP** auf GitHub herunter, oder verwende ein geteiltes ZIP. Entpacke es und öffne `START_HERE.md`; der Ordnername kann variieren.
-2. Gib deinem KI-Assistenten `SKILL.md`, deinen eigenen Lebenslauf und relevante Zeugnisse oder Referenzen. Zum Einstieg reicht ein Assistent, der diese Datei lesen kann; eine spezielle Skill-Funktion ist nicht erforderlich.
-3. Kopiere den folgenden Startprompt in das Gespräch mit deinem Assistenten.
-4. Bewahre persönliche Dokumente, den ausgefüllten Tracker und erstellte Bewerbungsunterlagen in einem separaten privaten Ordner außerhalb dieses Repositorys auf.
+**Kopiere diesen Text in den Chat:**
 
-**Diesen Startprompt kopieren:**
+```text
+Lies SKILL.md und hilf mir bei meiner Stellensuche. Schau dir an, was ich
+dir gebe. Stelle mir jeweils ein paar Fragen zu meiner Erfahrung und
+meinen Wünschen. Zeig mir passende Stellen und warte auf meine Auswahl,
+bevor du Bewerbungen vorbereitest. Sag mir, welche Werkzeuge du nutzen kannst.
+```
 
-> Lies die beigefügte Datei SKILL.md und nutze sie, um meine eigene Stellensuche zu begleiten. Führe unser Gespräch auf Deutsch; stimme die Sprache der Bewerbungsunterlagen auf die jeweilige Stellenanzeige ab. Lies zunächst meinen Lebenslauf und die Nachweise, die ich bereitstelle. Falls ich bereits einen Bewerbungstracker oder Bewerbungsordner habe, prüfe und bewahre sie; andernfalls lege einen neuen Tracker und einen übersichtlichen Arbeitsordner an. Sage mir, welche Werkzeuge du tatsächlich nutzen kannst. Bewerte meine Stärken und Lücken und stelle mir anschließend gezielte Fragen in kleinen Gruppen zu meinen Fähigkeiten, Praxisbeispielen, Wunschorten, Gehaltsvorstellungen, Arbeitsmodell, Verfügbarkeit und Ausschlüssen. Hinterfrage schwache Annahmen, ohne Erfahrungen zu erfinden. Sobald die wesentlichen Fragen geklärt sind, zeige mir eine überprüfte, nach belegter Eignung priorisierte Stellenliste und benenne offene Fragen zu den Voraussetzungen. Erstelle keine Bewerbungsunterlagen, bevor ich Stellen ausgewählt habe. Prüfe nach meiner Auswahl die Anzeigen erneut und erstelle sorgfältig angepasste, visuell geprüfte Unterlagen. Ich reiche die Bewerbungen selbst ein und teile dir mit, was ich tatsächlich verschickt habe. Gleiche anschließend die Einreichungen mit den vorhandenen Belegen ab, aktualisiere den Tracker ohne Doppelzählungen, archiviere abgeschlossene Vorgänge und bereite ungesendete Nachfass-E-Mails vor, wenn ich das wünsche. Versende ohne meine ausdrückliche Erlaubnis keine E-Mails, reiche keine Bewerbungen ein, unterschreibe keine Dokumente und nimm keine Angebote an. Speichere genügend Informationen, damit ich mit dir oder einem anderen Assistenten weiterarbeiten kann.
+Der Assistent fragt, ob du E-Mail für Bewerbungsantworten und Google Kalender zur Terminprüfung verbinden möchtest. Beides ist freiwillig. Zum Anlegen, Verschieben oder Löschen einer privaten Erinnerung braucht er deine Erlaubnis. Du kannst Antworten auch in den Chat kopieren und Erinnerungen selbst eintragen.
 
-Beantworte die Rückfragen des Assistenten. Er soll dein Profil und deine Wünsche verstehen, bevor er Stellen empfiehlt. Wähle aus der Liste aus, bevor er Unterlagen erstellt. Falls er keine lokalen Dateien öffnen kann, lade die benötigten Dokumente hoch und bitte um herunterladbare Ergebnisse.
+### Was du in jedem Schritt fragen kannst
 
-### So geht es weiter
+1. **Über deine Wünsche sprechen.** „Stelle mir jeweils drei oder vier Fragen. Hilf mir zu erklären, was ich im Beruf, in einem Kurs, in einem Projekt oder im Ehrenamt gemacht habe. Frag nach Arbeitsort, Arbeitszeit, Gehalt und danach, was ich vermeiden möchte. Frag nach, wenn etwas unklar ist.“
+2. **Eine Stellenliste bekommen.** „Finde bis zu fünf passende Stellen. Zeig mir Arbeitgeber, Arbeitsort, Link, warum die Stelle passt und was ich noch prüfen sollte. Wenn du nicht im Web suchen kannst, bitte mich, Anzeigen in den Chat zu kopieren.“
+3. **Auswählen und vorbereiten.** „Ich interessiere mich für die Stellen 2 und 4. Prüfe, wenn möglich, ob sie noch offen sind. Entwirf für jede Stelle einen Lebenslauf und ein Anschreiben und bei einer Bewerbung per E-Mail auch eine Nachricht. Markiere Angaben, die ich bestätigen muss. Schlage einen privaten Ordner mit einem Unterordner pro Stelle vor.“
+4. **Festhalten, was du verschickt hast.** „Ich habe mich heute für Stelle 2 beworben und eine Bestätigung bekommen. Bei Stelle 4 ist der Upload gescheitert. Trag Stelle 2 in meine Bewerbungsliste ein und bewahre die gesendeten Versionen auf. Halte die Unterlagen für Stelle 4 für einen neuen Versuch bereit.“ Wenn du schon eine Liste oder Tabelle hast, bitte den Assistenten, diese zu verwenden.
+5. **Eine Nachfrage planen.** „Der Arbeitgeber wollte sich bis Freitag melden. Entwirf eine E-Mail, die ich prüfen kann, falls danach noch keine Antwort da ist. Schlage mir einen Zeitpunkt dafür vor.“ Für eine private Erinnerung ergänze: „Wenn du meinen Google Kalender mit meiner Erlaubnis nutzen kannst, prüfe, ob der Termin frei ist, und trage die Erinnerung ohne Gäste ein. Sonst gib mir Datum, Uhrzeit und Text zum Selbsteintragen.“
+6. **Schauen, was ansteht.** „Was braucht diese Woche meine Aufmerksamkeit? Aktualisiere meine Bewerbungsliste anhand der Antworten, die ich dir gebe. Zeig mir Gesprächstermine, Fristen, Unterlagenanfragen, Absagen und Angebote. Prüfe, ob eine geplante Erinnerung zur Nachfrage geändert oder gestrichen werden sollte.“ Mit deiner Freigabe und E-Mail-Zugriff prüft der Assistent neue Bewerbungsantworten, wenn du zurückkommst oder nach dem Stand fragst. Er sagt dir, was sich geändert hat.
 
-- **Stellen suchen:** „Finde bis zu zehn passende neue Stellen nach meinen gespeicherten Wünschen. Prüfe aktuelle Arbeitgeberanzeigen und meine bisherigen Bewerbungen. Fülle die Liste nicht mit ungeeigneten Stellen auf.“
-- **Unterlagen erstellen:** „Bereite die Stellen 2, 4 und 7 vor. Halte offene Eignungsfragen getrennt. Beachte meine Lebenslaufvorlage und die vereinbarte Reihenfolge der Nachweise.“
-- **Einreichungen erfassen:** „Ich habe heute 2 und 4 eingereicht; bei 7 ist das Portal gescheitert. Bei 2 habe ich [Gehalt/Standort] angegeben. Aktualisiere den Tracker, bewahre die eingereichten Versionen und archiviere nur abgeschlossene Vorgänge.“
-- **Woche auswerten:** „Prüfe Antworten und Fristen und vergleiche Bewerbungen mit ähnlichem Einreichungsalter. Was führte zu passenden Vorstellungsgesprächen? Was sollten wir ändern?“
-- **Assistenten wechseln:** „Lies SKILL.md, mein geprüftes Profil, meine Präferenzen, den Tracker und die letzten Ereignisse und Notizen. Beschreibe den aktuellen Stand und setze die nächste bereits erlaubte Aufgabe fort.“
+Prüfe und verschicke deine Bewerbungen und E-Mails selbst. Bewahre die Originale auf und speichere Lebenslauf, Entwürfe und Bewerbungsliste in einem privaten Ordner außerhalb des Pakets. Kann der Assistent dort keine Dateien speichern, bitte um einen Download oder kopiere den Text selbst. Teile nur relevante Informationen und halte Passwörter, Anmeldecodes und Ausweisnummern privat.
 
-### Werkzeuge und Datenschutz
-
-Ein textbasierter Assistent kann bereitgestellte Unterlagen bewerten und Texte entwerfen. Aktuelle Stellenprüfung benötigt Webzugriff; geprüfte PDFs benötigen Erstellungs- und Darstellungswerkzeuge. E-Mail- und Kalenderfunktionen setzen deine verbundenen Konten und deine Erlaubnis voraus. Das Starterpaket verbindet keine Konten und richtet keine Hintergrundautomatisierung ein. Falls ein Werkzeug fehlt, muss der Assistent das klar benennen.
-
-Die optionale lokale Einrichtung steht in [docs/INSTALLATION.md](docs/INSTALLATION.md); die dortigen Python-Befehle funktionieren unabhängig von der Gesprächssprache. Für den Tracker gelten die Regeln in [docs/TRACKER_SCHEMA.md](docs/TRACKER_SCHEMA.md). Bewahre bestehende Tracker und Originaldateien. Teile nur das saubere Starterpaket und prüfe, welche persönlichen Informationen du einem KI-Dienst bereitstellst.
+Wenn du später weitermachst, frag: „Lies meine gespeicherten Wünsche und meine Bewerbungsliste. Sag mir, wo ich aufgehört habe und was als Nächstes ansteht.“ Eine automatische Postfachprüfung im Hintergrund braucht eine separate Einrichtung. [Optionale Einrichtung auf Englisch](docs/INSTALLATION.md)
 
 ## العربية
 
-تساعدك هذه الحزمة على تنظيم بحثك عن عمل بالتعاون مع مساعد ذكاء اصطناعي. يراجع المساعد مؤهلاتك المثبتة، ويبحث عن وظائف مناسبة، ويجهز مستندات الوظائف التي تختارها، ويحافظ على سجل طلباتك. أنت تختار الوظائف وترسل الطلبات بنفسك.
+### افتح محادثة وشارك ما لديك
 
-### ابدأ بأربع خطوات
+فكّ ضغط الحزمة وافتح محادثة جديدة مع مساعدك. أرفق [SKILL.md](SKILL.md) وسيرتك الذاتية. يمكنك إضافة شهادة ذات صلة أو توصية أو طلب توظيف سابق. إذا لم تكن لديك سيرة ذاتية، أخبر المساعد بذلك. يمكنه أن يسألك عن عملك أو دراستك أو مشاريعك أو أنشطتك التطوعية ويكتب مسودة أولى لتراجعها. إذا لم تستطع إرفاق الملفات، انسخ نص `SKILL.md` والمعلومات التي تريد مشاركتها إلى المحادثة.
 
-1. نزّل ملف ZIP من رابط `README.md` أو عبر **Code → Download ZIP** على GitHub، أو استخدم الملف المرسل إليك. فك الضغط وافتح `START_HERE.md`؛ قد يختلف اسم المجلد الناتج.
-2. أعطِ مساعدك ملف `SKILL.md` وسيرتك الذاتية والشهادات أو خطابات التوصية ذات الصلة. يكفي أن يتمكن المساعد من قراءة الملف؛ لا تحتاج إلى ميزة خاصة لتثبيت المهارات.
-3. انسخ نص البدء أدناه والصقه في محادثتك مع المساعد.
-4. احتفظ بوثائقك الشخصية وسجل طلباتك المعبأ ببياناتك وملفات التقديم في مجلد خاص منفصل، خارج مستودع المشروع.
+**انسخ هذا النص في المحادثة:**
 
-**انسخ نص البدء التالي:**
+```text
+اقرأ ملف SKILL.md وساعدني في البحث عن عمل. اطّلع على ما أشاركه معك،
+ثم اسألني على دفعات قصيرة عن خبرتي وما أبحث عنه. اعرض عليّ الوظائف
+المناسبة وانتظر اختياري قبل إعداد أي طلب. أخبرني بالأدوات التي يمكنك
+استخدامها.
+```
 
-> اقرأ ملف SKILL.md المرفق واستخدمه لمساعدتي في إدارة بحثي عن عمل. تواصل معي باللغة العربية، واكتب مستندات التقديم باللغة المناسبة لكل إعلان وظيفي. اقرأ أولًا سيرتي الذاتية والوثائق التي أقدمها. إذا كان لدي سجل طلبات أو مجلدات تقديم موجودة، فراجعها وحافظ عليها؛ وإلا فأنشئ سجلًا جديدًا ومجلد عمل منظمًا. أخبرني بالأدوات التي تستطيع استخدامها فعلًا. قيّم نقاط قوتي والجوانب التي تحتاج إلى تطوير، ثم اسألني أسئلة محددة على دفعات صغيرة عن مهاراتي وأمثلة خبرتي والمدن المفضلة وتوقعات الراتب ونظام العمل وموعد التفرغ والوظائف التي أستبعدها. ناقش الافتراضات الضعيفة دون اختلاق خبرة أو مؤهلات. بعد توضيح المعلومات الأساسية، اعرض قائمة وظائف جرى التحقق منها، مرتبة حسب مدى ملاءمتها المثبتة، وبيّن أي أسئلة لم تُحسم بشأن استيفاء الشروط. لا تنشئ مستندات التقديم قبل أن أختار الوظائف. بعد اختياري، أعد التحقق من الإعلانات وجهّز مستندات مخصصة بعناية ومراجعة بصريًا. سأرسل الطلبات بنفسي وأخبرك بما أرسلته بالفعل. بعد ذلك طابق الطلبات مع أدلة الإرسال المتاحة، وحدّث السجل دون احتساب الطلب نفسه مرتين، وأرشف الملفات المكتملة، وجهّز مسودات متابعة غير مرسلة إذا رغبت في ذلك. لا ترسل بريدًا إلكترونيًا ولا تقدم طلبًا ولا توقّع مستندًا ولا تقبل عرضًا نيابة عني دون إذن صريح مني. احفظ معلومات كافية لكي أتمكن من متابعة العمل معك أو مع مساعد آخر.
+سيسألك المساعد إن كنت تريد ربط بريدك لمراجعة ردود التوظيف وتقويم Google لمعرفة الأوقات المتاحة. يمكنك تخطي أي منهما. ويحتاج إلى إذنك لإضافة تذكير خاص أو تغيير موعده أو إلغائه. يمكنك دائمًا نسخ الردود في المحادثة وإضافة التذكيرات بنفسك.
 
-أجب عن أسئلة المساعد حتى يفهم خبرتك وتفضيلاتك قبل ترشيح الوظائف. اختر الوظائف أولًا، ثم اطلب إعداد مستنداتها. إذا تعذر عليه الوصول إلى ملفاتك المحلية، فارفع المستندات اللازمة واطلب نتائج قابلة للتنزيل.
+### ما الذي يمكنك طلبه في كل خطوة؟
 
-### كيف تتابع العمل
+1. **تحدث عمّا تريده.** «اطرح عليّ ثلاثة أو أربعة أسئلة في كل مرة. ساعدني في شرح ما فعلته في العمل أو في دورة دراسية أو مشروع أو نشاط تطوعي. اسألني عن مكان العمل وساعاته والراتب المناسب وما أريد تجنّبه. اطلب مني التوضيح إذا كانت إجابتي غير واضحة.»
+2. **اطلب قائمة وظائف.** «ابحث عن خمس وظائف مناسبة كحد أقصى. اذكر جهة العمل والموقع ورابط الإعلان وسبب ملاءمة كل وظيفة وما أحتاج إلى التحقق منه. إذا لم تستطع تصفح الإنترنت، اطلب مني نسخ الإعلانات في المحادثة.»
+3. **اختر الوظائف وجهّز المستندات.** «أهتم بالوظيفتين 2 و4. تحقّق من أنهما ما زالتا متاحتين إذا أمكن. جهّز سيرة ذاتية ورسالة تقديم لكل وظيفة، ومسودة بريد إذا كان التقديم بالبريد الإلكتروني. نبّهني إلى أي معلومة تحتاج إلى تأكيدي. اقترح مجلدًا خاصًا فيه مجلد فرعي لكل وظيفة.»
+4. **سجّل ما أرسلته.** «قدّمت اليوم للوظيفة 2 ووصلني تأكيد الاستلام. تعذّر رفع المستندات للوظيفة 4. سجّل الوظيفة 2 في قائمة طلباتي واحتفظ بالنسخ التي أرسلتها. أبقِ مستندات الوظيفة 4 جاهزة لمحاولة أخرى.» إذا كانت لديك قائمة أو جدول بالفعل، فاطلب من المساعد استخدامه.
+5. **خطّط للمتابعة.** «قالت جهة العمل إنها سترد بحلول الجمعة. جهّز مسودة بريد أراجعها إذا لم يصل رد بعد ذلك. اقترح وقتًا لمراجعتها.» وإذا أردت تذكيرًا خاصًا، أضف: «إذا كان بإمكانك استخدام تقويم Google بإذني، فتحقّق من أن الموعد مناسب وأضف التذكير دون دعوة أحد. وإلا، أعطني التاريخ والوقت ونص التذكير لأضيفه بنفسي.»
+6. **راجع المستجدات.** «ما الذي يحتاج إلى اهتمامي هذا الأسبوع؟ حدّث قائمة طلباتي بناءً على الردود التي أشاركها. اعرض المقابلات والمواعيد النهائية وطلبات المستندات والرفض والعروض. تحقّق مما إذا كان هناك تذكير بالمتابعة يحتاج إلى تغيير أو إلغاء.» إذا أذنت للمساعد بالوصول إلى بريدك، يراجع ردود التوظيف الجديدة عند استئناف البحث أو عندما تسأله عن المستجدات، ويخبرك بما تغيّر.
 
-- **البحث عن وظائف:** «ابحث عن عشر وظائف جديدة مناسبة كحد أقصى وفق تفضيلاتي المحفوظة. تحقق من إعلانات أصحاب العمل الحالية وسجل طلباتي. لا تضف وظائف ضعيفة الملاءمة لمجرد إكمال العدد.»
-- **إعداد المستندات:** «جهّز مستندات الوظائف 2 و4 و7. افصل الحالات التي لا تزال شروطها بحاجة إلى توضيح. اتبع نموذج سيرتي الذاتية وترتيب الشهادات المتفق عليه.»
-- **تسجيل الطلبات:** «قدمت اليوم للوظيفتين 2 و4؛ أما 7 فلم يكتمل تقديمها بسبب مشكلة في البوابة. أدخلت للوظيفة 2 [الراتب/الموقع]. حدّث السجل، واحفظ النسخ التي أرسلتها، وأرشف الحالات المكتملة فقط.»
-- **مراجعة الأسبوع:** «راجع الردود والمواعيد النهائية، وقارن طلبات مضى على تقديمها وقت متقارب. ما الذي أدى إلى مقابلات مناسبة؟ وما الذي ينبغي تغييره؟»
-- **الانتقال إلى مساعد آخر:** «اقرأ SKILL.md وملفي الشخصي الموثق وتفضيلاتي وسجل الطلبات وآخر الأحداث والملاحظات. وضّح الوضع الحالي وتابع المهمة التالية المصرح بها بالفعل.»
+راجع طلباتك ورسائلك وأرسلها بنفسك. احتفظ بأصول مستنداتك واحفظ السيرة الذاتية والمسودات وقائمة الطلبات في مجلد خاص خارج الحزمة. إذا لم يستطع المساعد حفظ الملفات هناك، اطلب نسخة قابلة للتنزيل أو انسخ النص بنفسك. شارك المعلومات اللازمة فقط واحتفظ بكلمات المرور ورموز الدخول وأرقام الهوية لنفسك.
 
-### الأدوات والخصوصية
-
-يستطيع المساعد النصي تقييم المستندات التي تقدمها وصياغة النصوص. التحقق من الوظائف الحالية يتطلب تصفح الويب، وإنتاج ملفات PDF ومراجعة شكلها يتطلب الأدوات المناسبة. استخدام البريد والتقويم يعتمد على ربط حساباتك ومنح الصلاحيات اللازمة. رفع هذه الحزمة لا يربط حساباتك ولا ينشئ مهام تعمل تلقائيًا في الخلفية. يجب أن يوضح المساعد أي أدوات غير متاحة له.
-
-تجد الإعداد المحلي الاختياري في [docs/INSTALLATION.md](docs/INSTALLATION.md)، وتعمل أوامر Python الواردة فيه بغض النظر عن لغة المحادثة. قواعد السجل موجودة في [docs/TRACKER_SCHEMA.md](docs/TRACKER_SCHEMA.md). حافظ على السجلات والوثائق الأصلية الموجودة. شارك حزمة البداية النظيفة فقط، وراجع المعلومات الشخصية التي تقدمها لأي خدمة ذكاء اصطناعي.
+للمتابعة لاحقًا، قل: «اقرأ تفضيلاتي المحفوظة وقائمة طلباتي، وأخبرني أين توقفت وما الذي يحين موعده قريبًا.» تتطلب المراجعة التلقائية للبريد في الخلفية إعدادًا منفصلًا. [دليل الإعداد الاختياري بالإنجليزية](docs/INSTALLATION.md)

@@ -292,6 +292,67 @@ def summary(data):
             "unknown_submission_dates": sum(a["submitted_at"] is None for a in apps), "researched_vacancies": len(data["vacancies"])}
 
 
+def attention(data, as_of, days):
+    """List saved actions by their recorded local calendar day."""
+    vacancies = {item["id"]: item for item in data["vacancies"]}
+    applications = {item["id"]: item for item in data["applications"]}
+    groups = {key: [] for key in ("overdue", "today", "upcoming", "undated", "on_hold")}
+    first_day = as_of.toordinal()
+    for action in sorted(data["actions"], key=lambda item: (item["due_at"] is None, item["due_at"] or "", item["id"])):
+        if action["state"] not in {"pending", "hold"}:
+            continue
+        due_at = action["due_at"]
+        if action["state"] == "hold":
+            group = "on_hold"
+        elif due_at is None:
+            group = "undated"
+        else:
+            due_day = date.fromisoformat(due_at[:10]).toordinal()
+            if due_day < first_day:
+                group = "overdue"
+            elif due_day == first_day:
+                group = "today"
+            elif due_day < first_day + days:
+                group = "upcoming"
+            else:
+                continue
+        application = applications.get(action["application_id"])
+        vacancy_id = application["vacancy_id"] if application else action["vacancy_id"]
+        vacancy = vacancies[vacancy_id]
+        groups[group].append({
+            "id": action["id"], "vacancy_id": vacancy_id, "application_id": action["application_id"],
+            "employer": vacancy["employer"], "title": vacancy["title"], "reference": vacancy["reference"],
+            "application_status": application["status"] if application else None,
+            "kind": action["kind"], "due_at": due_at, "timezone": action["timezone"],
+            "owner": action["owner"], "reason": action["reason"], "draft_path": action["draft_path"],
+        })
+    return {"as_of": as_of.isoformat(), "days": days, **groups}
+
+
+def format_attention(report):
+    lines = [f"Job search actions as of {report['as_of']} (next {report['days']} days, including today)"]
+    for key, heading in [("overdue", "Overdue"), ("today", "Today"), ("upcoming", "Coming up"),
+                         ("undated", "No date yet"), ("on_hold", "On hold")]:
+        if not report[key]:
+            continue
+        lines += ["", heading]
+        for item in report[key]:
+            due = item["due_at"] or "No date yet"
+            if item["due_at"] and item["timezone"]:
+                due += f" ({item['timezone']})"
+            role = f"{item['employer']} / {item['title']}"
+            if item["reference"]:
+                role += f" [{item['reference']}]"
+            kind = item["kind"].replace("_", " ")
+            lines.append(f"- {due} | {role} | {kind} ({item['owner']})")
+            lines.append(f"  {item['reason']}")
+            if item["draft_path"]:
+                lines.append(f"  Draft: {item['draft_path']}")
+    if len(lines) == 1:
+        lines.append("No saved actions in this view.")
+    return "\n".join(lines)
+
+
 def _pairs(items):
     result = {}
     for key, value in items:
@@ -480,12 +541,30 @@ def restore_tracker(root, replacement, expected_sha256):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["init", "validate", "summary", "update", "restore"])
+    parser.add_argument("command", choices=["init", "validate", "summary", "next", "update", "restore"])
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--expected-sha256")
+    parser.add_argument("--as-of", help="Local date for next, YYYY-MM-DD (default: today)")
+    parser.add_argument("--days", type=int, help="Look-ahead days for next, including today (default: 7)")
+    parser.add_argument("--json", action="store_true", help="Show the next report as JSON")
     a = parser.parse_args()
     try:
+        if a.command != "next" and (a.as_of is not None or a.days is not None or a.json):
+            raise ValueError("--as-of, --days and --json apply only to next")
+        if a.command == "next":
+            days = a.days if a.days is not None else 7
+            if days < 1:
+                raise ValueError("--days needs a positive number")
+            if a.as_of is not None and not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", a.as_of):
+                raise ValueError("--as-of needs a date in YYYY-MM-DD format")
+            as_of = date.fromisoformat(a.as_of) if a.as_of else date.today()
+            data, _ = read_tracker(a.root)
+            report = attention(data, as_of, days)
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8")
+            print(json.dumps(report, ensure_ascii=False, indent=2) if a.json else format_attention(report))
+            return 0
         if a.command == "init":
             result = init(a.root)
         elif a.command in {"update", "restore"}:

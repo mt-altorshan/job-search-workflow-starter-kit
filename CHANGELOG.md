@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.7 — Unreleased
+
+- Simplify the English, German and Arabic onboarding. Add a first CV interview for candidates who start without one.
+- Offer optional inbox and calendar access at intake. Explain how to find new job replies and safely update or cancel an existing private reminder.
+- Add the read-only `workspace.py next` view for overdue, upcoming, undated and held actions. Preserve tracker schema 1.1 and the existing summary output.
+- Add a fictional demo with a first CV, a rejected application, a rescheduled interview and a temporary calendar failure.
+- Save replies and pending calendar changes before advancing the inbox checkpoint. Verify old calendar changes before retrying an interrupted operation.
+
 ## 1.0.0-rc.6 — Unreleased
 
 - Record the verified six-job rc.5 CI pass and the subsequent macOS hosted-runner capacity failure; do not claim remote validation of rc.6.

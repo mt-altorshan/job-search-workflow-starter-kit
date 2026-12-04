@@ -1,4 +1,5 @@
 import copy
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -38,6 +39,30 @@ def action(aid="A1", vid=None):
 class SchemaTests(unittest.TestCase):
     def test_empty_tracker(self):
         self.assertEqual(w.summary(w.initial())["applications"], 0)
+
+    def test_attention_groups_local_dates_and_excludes_closed_actions(self):
+        data = fixture()
+        data["applications"] = [application()]
+        base = action()
+        data["actions"] = [
+            dict(base, id="past", due_at="2027-01-03T22:00:00-05:00"),
+            dict(base, id="today", due_at="2027-01-04T00:10:00+02:00", timezone="Europe/Athens"),
+            dict(base, id="last_day", due_at="2027-01-10", draft_path="followups/draft.md"),
+            dict(base, id="too_far", due_at="2027-01-11"),
+            dict(base, id="someday", due_at=None, timezone=None),
+            dict(base, id="held", state="hold"),
+            dict(base, id="done", state="done", due_at="2027-01-04"),
+            dict(base, id="cancelled", state="cancelled", due_at="2027-01-04"),
+            dict(base, id="superseded", state="superseded", due_at="2027-01-04"),
+        ]
+        report = w.attention(w.validate(data), date(2027, 1, 4), 7)
+        expected = {"overdue": ["past"], "today": ["today"], "upcoming": ["last_day"],
+                    "undated": ["someday"], "on_hold": ["held"]}
+        for group, ids in expected.items():
+            self.assertEqual([item["id"] for item in report[group]], ids)
+        self.assertEqual(report["today"][0]["application_status"], "pending")
+        self.assertEqual(report["today"][0]["employer"], "Example Utilities")
+        self.assertEqual(report["upcoming"][0]["draft_path"], "followups/draft.md")
 
     def test_research_and_prepared_not_applications(self):
         data = fixture()
@@ -453,6 +478,27 @@ class StorageTests(unittest.TestCase):
 
 
 class CLITests(unittest.TestCase):
+    def test_next_cli_is_read_only_and_resolves_vacancy_only_actions(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name) / "private"
+            w.init(root)
+            data = fixture()
+            data["actions"] = [dict(action(aid=None, vid="V1"), due_at="2027-01-04", kind="confirm_availability")]
+            w.update_tracker(root, data, w.read_tracker(root)[1])
+            before = w.read_tracker(root)[1]
+            backups = set((root / "tracker/backups").iterdir())
+            command = [sys.executable, "-I", str(ROOT / "scripts/workspace.py"), "next", "--root", str(root), "--as-of", "2027-01-04"]
+            readable = subprocess.run(command, capture_output=True, encoding="utf-8", check=True)
+            self.assertIn("Today", readable.stdout)
+            self.assertIn("Example Utilities / Junior Efficiency Analyst [DEMO-101]", readable.stdout)
+            self.assertIn("confirm availability", readable.stdout)
+            structured = subprocess.run(command + ["--json"], capture_output=True, encoding="utf-8", check=True)
+            self.assertEqual(json.loads(structured.stdout)["today"][0]["vacancy_id"], "V1")
+            self.assertEqual(w.read_tracker(root)[1], before)
+            self.assertEqual(set((root / "tracker/backups").iterdir()), backups)
+
     def test_cli_restore_missing_current_tracker(self):
         import subprocess
         import sys

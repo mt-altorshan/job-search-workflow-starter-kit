@@ -14,6 +14,14 @@ This file works as a standalone instruction document. Supporting files and scrip
 6. Produce a short profile assessment: strongest evidenced role families, plausible development routes, mandatory gaps, exclusions and outstanding choices. Confirm the essential preferences once, then persist them. Do not force an arbitrary job count or salary target.
 7. If a tracker already exists, map its fields/statuses, preserve the original and reconcile duplicates without erasing distinct historical submissions. Do not migrate it without a concrete need. Otherwise initialise the lightweight workspace below.
 
+### Optional email and calendar access
+
+Offer email and calendar connections separately on the first session. Explain that reading job-related email helps identify replies and deadlines, and reading availability helps plan private reminders. Ask which inboxes, job threads, date range and calendar to use. Let the candidate connect through their assistant's supported sign-in flow. Record the permissions and the candidate's preference in the private workspace. Avoid repeatedly asking after a refusal. Ask separately for permission to create, move or remove the candidate's private calendar reminders. Continue with pasted replies and suggested times if tools or permission are unavailable.
+
+### If the candidate has no CV
+
+Ask a few questions at a time about past paid and unpaid work, courses, training, projects and volunteering. For each example, ask what the person did, when, which tools they used and what they delivered. Include languages, contact details the candidate wants shown, and relevant qualifications if they have any. Confirm facts in plain language, keep uncertain dates or results open and ask for approval of a general CV draft. Leave unsupported claims out of the CV and put open questions in private notes. A volunteer or informal role can be relevant experience under its own label. Save the reviewed CV as the starting point for later tailoring.
+
 ### Questions that change decisions
 
 Cover these topics over the intake, not as one exhausting questionnaire:
@@ -75,13 +83,19 @@ Ask the candidate to identify submitted, skipped, blocked and failed items, plus
 
 Read the message itself, not just its unread/important label or snippet. Separate acknowledgements, administrative document requests, preliminary interest, invitations, completed interviews, offers, rejections and other closures. Do not count a receipt, application view or survey as a positive selection outcome. A scheduled interview is not proof of attendance.
 
-Record dates/times/timezones, interview stage, contact, medium, location and employer-promised response window. Verify weekday/date conflicts before scheduling. Check calendar conflicts and duplicates before creating an authorised event. Prefer private reminders without inviting recruiters unless an invitation is explicitly requested. Report a reminder as created only after a successful tool result; conversation-triggered reminders are a different mechanism.
+At the start of a resumed session and during a status review, check job-related replies within the agreed account scope if the candidate opted in. Use the last successful review time or an agreed first search window. Match messages to the right job using employer, application reference and thread context. Store a stable provider message ID or a private evidence reference. Thread identity alone cannot identify a new reply. Save the message records, tracker changes and pending actions together before advancing the inbox checkpoint. Save an unresolved message for review if you cannot yet match it. If reading or saving fails, the previous checkpoint still governs the next review. On retry, skip only messages already saved. Report when the inbox was checked, new replies, tracker changes and deadlines. Offer to review pasted messages if account access fails.
+
+Record dates/times/timezones, interview stage, contact, medium, location and employer-promised response window. Save dated actions for upcoming interviews, document deadlines and agreed follow-ups even when no calendar is connected. Verify weekday/date conflicts before scheduling. Check calendar conflicts and duplicates before creating an authorised event. Prefer private reminders without inviting recruiters unless an invitation is explicitly requested. Report a reminder as created only after a successful tool result; conversation-triggered reminders are a different mechanism.
+
+When a rejection, interview invitation or changed date makes a reminder obsolete, mark the old draft and review action appropriately in the tracker. Save the intended calendar change as pending before calling the calendar. Use the saved calendar and event IDs to inspect the candidate's own reminder and compare it with the requested result. If it already shows the intended time, or you can verify the reminder was removed from the correct calendar, finish the local action without repeating the write. Otherwise check availability before moving the same reminder or remove it with permission. Leave employer invitations and unrelated events alone. Keep the pending action and event reference if a read, write or local save fails. If a removal is verified, keep its former ID in the private change record and clear the active link.
 
 Prioritise deadlines, document requests, tomorrow's interviews, offer decisions and reimbursement tasks before application volume. For interviews, link the exact vacancy and prepare a short introduction, evidence-based examples, likely technical questions and questions for the employer. Do not invent interviewer biographies or ask the candidate to pretend expertise. Salary/net-pay, legal and contract decisions need current authoritative sources and explicit assumptions when researched.
 
 Separate an inbox review from a decision to contact the employer. Use the candidate's preferred weekly batch day. Respect employer deadlines and promised response windows; do not chase before screening begins. Recheck fresh Inbox/Sent/portal before sending or recommending a draft. Suppress status follow-ups after rejection or an active interview invitation; reimbursement claims remain separate. Do not repeatedly chase silence. Drafts never authorise sending.
 
 ## Weekly improvement
+
+Begin with a short list of new replies, overdue work and upcoming interview or application deadlines. Use `scripts/workspace.py next` to show saved actions or sort an existing tracker by date. This is a local view of saved records. Reading an inbox and scheduling checks need separate tool access and user consent.
 
 Compare submission cohorts at similar ages and by role family/channel. Keep recent applications separate from mature ones. Report submissions, pending, preliminary interest, invitations, completed interviews and offers as distinct measures. Show numerator, denominator, observation date and ambiguous cases. Never infer rejection causes without employer evidence.
 

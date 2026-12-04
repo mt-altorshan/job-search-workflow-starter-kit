@@ -20,6 +20,7 @@
 !/SHA256SUMS
 !/SKILL.md
 !/START_HERE.md
+!/docs/DEMO.md
 !/docs/INSTALLATION.md
 !/docs/PILOT_REPORT.md
 !/docs/TRACKER_SCHEMA.md
@@ -27,6 +28,7 @@
 !/package_manifest.json
 !/release_files.json
 !/scripts/clean_room.py
+!/scripts/demo.py
 !/scripts/release.py
 !/scripts/workspace.py
 !/templates/cv.md
@@ -35,5 +37,6 @@
 !/tests/fixtures/synthetic_candidate.json
 !/tests/fixtures/synthetic_tracker.json
 !/tests/scenario.py
+!/tests/test_demo.py
 !/tests/test_release.py
 !/tests/test_workspace.py

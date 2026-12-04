@@ -10,7 +10,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-rc.6"
+VERSION = "1.0.0-rc.7"
 GENERATED = ["package_manifest.json", "SHA256SUMS"]
 
 

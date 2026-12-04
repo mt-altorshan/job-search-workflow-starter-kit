@@ -55,6 +55,14 @@ Links follow the event rules. Kind/owner/reason are nonempty text. A dated actio
 
 Applications count reconciled submission records, not vacancies or events. Unique applied vacancies use explicit equivalence classes. Keep confirmed repeats as separate records with `repeat_of` and explanatory notes. Do not merge solely on employer, title or date. Active selection includes pending and the five active positive states; `offer_accepted` is separate and excluded from both active metrics. Rejected/withdrawn/other-closed states are separate. Historical invitations/offers remain events even after rejection; a current-state summary is not a historical conversion funnel.
 
+## What needs attention
+
+Run `python scripts/workspace.py next --root /path/to/private-job-search` for a read-only list of your saved actions. It shows overdue and today's work, upcoming items, actions without dates, and items on hold. Completed, cancelled and superseded actions stay in the tracker history.
+
+The default window is seven calendar days including today. Use `--as-of YYYY-MM-DD` to choose a review date, `--days` to change the window, and `--json` if another tool needs the results. A timestamp is grouped by the local date written in the record. The report shows its original time, offset and recorded time zone. The command reads the tracker only. Email and calendar updates come from your assistant or the replies you give it.
+
+Keep the last successful inbox check and calendar change history in private workspace notes. A new job-related reply can use an application-linked event with a message ID in `details`. Save these events and any pending calendar actions before advancing the inbox checkpoint. If the checkpoint save fails, stable message IDs let the assistant recheck the same window safely. Keep superseded drafts and cancelled reminders in history. If calendar work is interrupted, keep the original event reference and verify its current state before retrying.
+
 ## Updates and recovery
 
 Use a private local workspace, outside the kit checkout. Run `validate` to get the current SHA256. Write a complete replacement JSON, then run `update --input ... --expected-sha256 ...`. Only schema-valid old/new data is accepted. A `.tracker.lock` prevents cooperating concurrent writers; a mismatched SHA fails rather than overwriting newer work. An exclusive byte-exact backup is saved before same-directory atomic replacement. Failed backups or replacement leave the old tracker intact. Updates set `updated_at` themselves.

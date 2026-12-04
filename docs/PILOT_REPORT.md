@@ -41,4 +41,4 @@ Representative inspected CV text: "R: introductory university use" and "Industri
 
 ## Remaining scope
 
-No live employer search, genuine multi-turn candidate interaction, PDF/DOCX rendering, mailbox/calendar connector or employer portal was tested. The drafts were text-reviewed Markdown; visual page layout is unverified. A separately authorised live pilot with the intended agent and synthetic or consented data would provide broader evidence. Keep rc.6 labelled as a release candidate and run remote CI on its final commit before treating earlier runs as evidence for this revision.
+This pilot used Markdown drafts, fictional candidate turns and no connected accounts. See the [release report](../RELEASE_REPORT.md) for rc.6 CI results and the [later first CV and replies demo](DEMO.md) for the mock inbox and calendar scenario.
