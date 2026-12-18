@@ -1,16 +1,16 @@
 # Release candidate validation
 
-Version: **1.0.0-rc.7**. Prepared 4 December 2026. This candidate updates onboarding in three languages, adds a first CV path and optional inbox/calendar setup, and adds a read-only next-actions report. Tracker schema 1.1 remains in use.
+Version: **1.0.0-rc.8**. Prepared 18 December 2026. This candidate adds a live local application dashboard in English, German and Arabic, confirmed follow-up filtering, and recorded document downloads. Tracker schema 1.1 remains in use.
 
-Assessment: **ready for review as a release candidate**. The previous rc.6 passed the full GitHub matrix. The rc.7 revision passed local testing, including a new fictional inbox and calendar demo. Remote validation of rc.7 and testing with connected accounts remain pending.
+Assessment: **ready for publication as a release candidate**. Local tests, the fictional demos, browser verification and package checks passed. The previous rc.7 completed all four Windows/Ubuntu GitHub jobs successfully. Its two macOS jobs were cancelled before running any steps. Remote validation of this rc.8 revision and testing with connected accounts remain pending.
 
 ## Actual local results
 
-Current validation environment: Windows, Python3.11.1, standard library and local Git. The previous rc.5 local report used Python3.12.14. No runtime Python packages installed or required by the kit.
+Current validation environment is Windows, Python 3.12.14, standard library and local Git. The dashboard was also exercised in Chrome with fictional application data. The kit requires no additional runtime Python packages.
 
 | Check | Result |
 |---|---|
-| Unit suite | **72 discovered, 69 passed, 3 skipped, 0 failures, 0 errors** |
+| Unit suite | **74 discovered, 71 passed, 3 skipped, 0 failures, 0 errors** |
 | Duplicate applications | A new record ID cannot silently count a second original for an equivalent vacancy; actual repeats need an explicit original link and explanatory notes; same-day and unknown-date repeats are retained |
 | Equivalence | Explicit undirected/transitive equivalence and cycles resolve to one unique vacancy; record ordering does not change repeat handling |
 | Schema | Required/unknown fields, IDs, evidence, dates/offsets, links, status values, paths, pay/hours and legacy-version rejection checked |
@@ -30,12 +30,15 @@ Current validation environment: Windows, Python3.11.1, standard library and loca
 | Next-actions view | Read-only plain text and JSON output. Local due date grouping, window boundaries and held actions tested. Closed actions stay out of the report. |
 | First CV and reply demo | Three fictional replies processed once. A rejection cancelled the candidate's private follow-up. A failed reschedule stayed visible until a successful retry moved the same event. |
 | Interrupted inbox and reminder updates | A failed tracker save leaves replies available. A failed checkpoint save causes a retry without duplicate records. If a calendar change succeeds before the tracker save fails, the retry verifies the remote result without repeating the write. |
+| Dashboard | Local browser view reflects tracker updates and restores; a temporarily invalid tracker is reported as unavailable. Confirmed sent follow-ups remain application-specific and independent of application status. |
+| Browser checks | English, German and right-to-left Arabic verified. Live refresh during a tracker update, combined filters, reload, narrow-screen layout and document download passed with fictional data. |
+| Recorded files | Download requires an application-linked path. Unrecorded paths are rejected; a changed file with a recorded checksum is refused. |
 
 The three skipped tests require actual symlink creation, which this Windows sandbox denies: public-file symlink rejection, tracker symlink rejection and symlinked-parent rejection. They remain enabled for capable hosts. These skips are not reported as passes. The underlying reparse-point predicate is exercised separately without special privileges.
 
 ## Remote CI evidence
 
-GitHub API status checked on 4 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run the matrix again on the final rc.7 commit.
+GitHub API status checked on 18 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run 7 tested rc.7 commit `de374a4`. The next push triggers the matrix for rc.8.
 
 | Run | Result | Scope |
 |---|---|---|
@@ -43,6 +46,7 @@ GitHub API status checked on 4 December 2026. Runs 3–4 tested rc.5 commit `476
 | [#4, manual run on 4 December 2026](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47232930071) | Failure overall | All four Windows/Ubuntu jobs passed. Both macOS jobs were cancelled with no executed steps |
 | [#5, rc.6 push](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47236882368) | Success | All six Windows/Ubuntu/macOS × Python 3.10/3.12 jobs passed |
 | [#6, rc.6 manual run](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47236886462) | Success | All six jobs passed |
+| [#7, rc.7 push](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47414761824) | Failure overall | All four Windows/Ubuntu jobs passed. Both macOS jobs were cancelled with no executed steps |
 
 GitHub reported that macOS hosted runners could not acquire the jobs in run 4. The later successful runs retained the same operating systems.
 
@@ -50,7 +54,7 @@ GitHub reported that macOS hosted runners could not acquire the jobs in run 4. T
 
 All four tracker/workspace findings were practical and reproducible. The existing public archive allow-list was already an appropriate safeguard; it did not need replacement. Its audit was extended only to inspect staged versions, closing a realistic publication mistake.
 
-Automatic merging by employer/title/date would erase legitimate repeats. A reviewed `repeat_of` link is simpler and safer. Purpose-specific events use the existing event log rather than adding a second evidence system. Recovery is an explicit command, not automatic rollback or repair. Existing ignore rules are retained, and no private files are silently untracked. No database, service, dependency, credential store, message classifier or security framework was added.
+Automatic merging by employer/title/date would erase legitimate repeats. A reviewed `repeat_of` link is simpler and safer. Purpose-specific events use the existing event log rather than adding a second evidence system. Recovery uses the explicit restore command. Existing ignore rules are retained. The dashboard uses a local read-only server and the same tracker state, including confirmed follow-up events.
 
 Human review remains necessary to recognise equivalent vacancies, confirm a real repeat and interpret evidence. A purpose-labelled event is an explicit recorded decision, not machine verification of the underlying message. Git ignores cannot remove previously committed data. Neither the audit nor an archive checksum can guarantee anonymity against arbitrary sensitive prose or old Git history.
 
@@ -66,13 +70,13 @@ The [first CV and replies demo](docs/DEMO.md) adds a returning job seeker with n
 
 ## Release integrity
 
-`release_files.json` names 31 public source files. The generated `package_manifest.json` hashes those files. `SHA256SUMS` hashes the source and manifest. The ZIP contains 33 files and a separate `.zip.sha256` sidecar hashes the archive. The package excludes Git metadata, caches and populated workspaces. Checksums verify package integrity. They do not authenticate the publisher.
+`release_files.json` names 34 public source files. The generated `package_manifest.json` hashes those files. `SHA256SUMS` hashes the source and manifest. The ZIP contains 36 files and a separate `.zip.sha256` sidecar hashes the archive. The package excludes Git metadata, caches and populated workspaces. Checksums verify package integrity. They do not authenticate the publisher.
 
 ## Dependencies and remaining checks
 
-- **Runtime:** Python3.10+ only for the optional tracker/release helpers. An agent may read `SKILL.md` without Python or native skills.
+- **Runtime:** Python 3.10+ for the optional tracker, release helpers and dashboard. A browser displays the dashboard. An agent may read `SKILL.md` without Python or native skills.
 - **Development:** Git enables ignore/tracked-file tests; tests report skips if Git is absent. Native-skill YAML validation uses the host's skill tooling, not a kit runtime dependency.
-- **CI:** Run the Windows, Ubuntu and macOS matrix on the final rc.7 commit. It now includes the first CV and replies demo.
+- **CI:** Run the Windows, Ubuntu and macOS matrix on the final rc.8 commit, including the dashboard tests and the existing fictional demos.
 - **Connected accounts:** Use a dedicated test inbox and calendar to verify the real connector permissions and calendar writes. The local demo uses simulated account operations.
 - **Security boundary:** Deny-by-default Git rules reduce mistakes; deliberate force-adds, private text pasted into allowed files, hostile workspace owners or compromised tools remain outside that guarantee. Backups are private and unencrypted; retention is manual. Atomic-update guarantees assume cooperative writers and a trusted local filesystem.
 - **Licensing:** MIT is included for the code, templates and workflow. Candidate documents are not included. Maintainer approval is still required before publication.

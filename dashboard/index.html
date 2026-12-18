@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job search dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header class="toolbar">
+      <a class="brand" href="#overview" data-i18n="brand">Job search dashboard</a>
+      <div class="toolbar-controls">
+        <span id="connection" class="connection" role="status" data-i18n="loading">Connecting…</span>
+        <label class="sr-only" for="language" data-i18n="language">Language</label>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="refresh" type="button" data-i18n="refresh">Refresh</button>
+        <button id="print" type="button" data-i18n="print">Print / PDF</button>
+      </div>
+    </header>
+
+    <nav class="navigation" aria-label="Dashboard sections" data-i18n-aria="sections">
+      <a href="#overview" data-i18n="overview">Overview</a>
+      <a href="#attention-panel" data-i18n="attention">Needs attention</a>
+      <a href="#analysis" data-i18n="analytics">Analytics</a>
+      <a href="#registry" data-i18n="registry">Applications</a>
+    </nav>
+
+    <section class="hero" id="overview">
+      <div>
+        <div class="eyebrow" data-i18n="privateTracker">Private application tracker</div>
+        <h1 data-i18n="title">Your job search at a glance</h1>
+        <p data-i18n="subtitle">Keep track of applications, employer replies and upcoming tasks.</p>
+        <div id="updated" class="timestamp" aria-live="polite"></div>
+      </div>
+      <div class="hero-total">
+        <strong id="total" class="total">–</strong>
+        <span data-i18n="confirmedApplications">Confirmed applications</span>
+        <small id="unique"></small>
+      </div>
+    </section>
+
+    <div id="kpis" class="kpis" aria-label="Application statistics" data-i18n-aria="statistics"></div>
+
+    <div class="grid">
+      <section id="attention-panel" class="panel attention">
+        <div class="panel-heading">
+          <h2 data-i18n="attention">Needs attention</h2>
+          <span class="tag" data-i18n="nextSevenDays">Next 7 days</span>
+        </div>
+        <div id="attention"></div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="recent">Recent applications</h2>
+        <div id="recent" class="recent"></div>
+      </section>
+    </div>
+
+    <div class="grid analytics" id="analysis">
+      <section class="panel">
+        <h2 data-i18n="distribution">Current application status</h2>
+        <p class="muted" data-i18n="distributionNote">Share of confirmed applications by current status.</p>
+        <div id="distribution" class="distribution"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="followups">Follow-up coverage</h2>
+        <p class="muted" data-i18n="followupsNote">Applications with a confirmed sent follow-up.</p>
+        <div id="followups"></div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="monthly">Monthly application history</h2>
+        <p class="muted" data-i18n="monthlyNote">Grouped by submission month, using current status.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="month">Month</th><th data-i18n="total">Total</th>
+                <th data-i18n="pending">Pending</th><th data-i18n="active">In process</th>
+                <th data-i18n="rejected">Rejected</th><th data-i18n="accepted">Accepted</th>
+                <th data-i18n="closed">Other closed</th></tr>
+            </thead>
+            <tbody id="monthly"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="waiting">How long applications have been pending</h2>
+        <p class="muted" data-i18n="waitingNote">Days since submission for applications currently pending.</p>
+        <div id="age"></div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2 data-i18n="activeProcesses">Active selection processes</h2>
+        <div id="processes"></div>
+      </section>
+      <section class="panel offers">
+        <h2 data-i18n="offers">Offers and acceptances</h2>
+        <div id="offers"></div>
+      </section>
+    </div>
+
+    <section class="panel registry" id="registry">
+      <div class="panel-heading">
+        <h2 data-i18n="registry">Applications</h2>
+        <span id="registry-count" class="tag"></span>
+      </div>
+      <div class="filters">
+        <label class="search-label">
+          <span data-i18n="search">Search applications</span>
+          <input id="search" type="search" data-i18n-placeholder="searchHint" placeholder="Employer, role, location or ID">
+        </label>
+        <label><span data-i18n="status">Status</span><select id="status-filter"></select></label>
+        <label><span data-i18n="month">Month</span><select id="month-filter"></select></label>
+        <label><span data-i18n="followup">Follow-up</span><select id="followup-filter"></select></label>
+      </div>
+      <div class="table-wrap">
+        <table class="application-table">
+          <thead>
+            <tr>
+              <th data-i18n="id">ID</th>
+              <th data-i18n="employer">Employer</th>
+              <th data-i18n="role">Role and location</th>
+              <th data-i18n="submitted">Submitted</th>
+              <th data-i18n="status">Status</th>
+              <th data-i18n="followup">Follow-up</th>
+              <th data-i18n="details">Details</th>
+            </tr>
+          </thead>
+          <tbody id="applications"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button id="previous" type="button" data-i18n="previous">Previous</button>
+        <span id="page-info"></span>
+        <button id="next" type="button" data-i18n="next">Next</button>
+      </div>
+    </section>
+
+    <footer data-i18n="footer">This dashboard reads your local tracker. It refreshes automatically while open.</footer>
+  </main>
+</body>
+</html>

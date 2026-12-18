@@ -25,6 +25,8 @@ If you can’t attach files, paste the text of SKILL.md into the chat.
 Keep your own files in a private folder separate from the kit. Open
 START_HERE.md for examples of what to ask, including how to plan
 follow-ups, set calendar reminders, and check replies and interviews.
+If you use the kit's local tracker, ask the assistant to open the
+dashboard and tell it when you send a follow-up.
 
 DEUTSCH
 
@@ -52,6 +54,8 @@ Falls du keine Dateien anhängen kannst, kopiere den Text aus SKILL.md
 in den Chat. Bewahre deine Dateien privat und getrennt vom Starterpaket
 auf. In START_HERE.md findest du Beispiele für Nachfragen, Erinnerungen
 im Kalender sowie die Übersicht über Antworten und Gesprächstermine.
+Wenn du die lokale Bewerbungsliste des Pakets nutzt, bitte den
+Assistenten, die Bewerbungsübersicht zu öffnen. Melde versandte Nachfragen.
 
 العربية
 
@@ -76,3 +80,5 @@ im Kalender sowie die Übersicht über Antworten und Gesprächstermine.
 بملفاتك في مجلد خاص منفصل عن الحزمة. تجد في START_HERE.md أمثلة لما
 يمكنك طلبه، مثل متابعة الطلبات وإضافة تذكيرات إلى التقويم ومراجعة الردود
 ومواعيد المقابلات.
+إذا كنت تستخدم سجل الطلبات المحلي للحزمة، فاطلب فتح لوحة المتابعة
+وأخبر المساعد عندما ترسل رسالة متابعة.

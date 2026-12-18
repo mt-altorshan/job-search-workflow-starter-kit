@@ -1,11 +1,14 @@
 import copy
 from datetime import date
+from http.client import HTTPConnection
 import importlib.util
 import json
 from pathlib import Path
 import tempfile
+from threading import Thread
 import unittest
 from unittest.mock import patch
+from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("workspace", ROOT / "scripts/workspace.py")
@@ -543,6 +546,92 @@ class CLITests(unittest.TestCase):
         data["actions"] = [item]
         with self.assertRaises(ValueError):
             w.validate(data)
+
+
+class DashboardTests(unittest.TestCase):
+    def test_followups_are_application_specific_and_require_confirmed_send_evidence(self):
+        data = fixture()
+        data["applications"] = [application(), application("A2", "V3", "rejected"),
+                                application("A3", "V2", repeat_of="A1")]
+        data["events"] = [
+            dict(event(kind="followup_sent"), evidence=proof("sent_email")),
+            dict(event("E2", kind="follow_up_sent"), occurred_at=None),
+            dict(event("E3", "A2", kind="followup_sent"), evidence=proof("document")),
+            event("E4", None, "V2", "followup_sent"),
+            event("E5", "A2", kind="followup_drafted"),
+        ]
+        data["actions"] = [dict(action("A2"), state="done", kind="review_followup")]
+        result = w.dashboard_snapshot(w.validate(data), "test-sha", date(2027, 1, 5))
+        rows = {a["id"]: a for a in result["applications"]}
+        self.assertEqual(rows["A1"]["followups_sent"], 2)
+        self.assertEqual(rows["A1"]["last_followup_at"], "2027-01-04")
+        self.assertEqual(rows["A2"]["followups_sent"], 0)
+        self.assertEqual(rows["A3"]["followups_sent"], 0)
+        self.assertEqual(rows["A2"]["status"], "rejected")
+        self.assertEqual(result["summary"]["applications"], 3)
+        self.assertEqual(result["summary"]["unique_applied_vacancies"], 2)
+
+    def test_live_dashboard_reflects_update_restore_and_invalid_tracker(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name) / "private"
+            w.init(root)
+            server, address = w.dashboard_server(root)
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            path = urlsplit(address).path
+            self.addCleanup(server.server_close)
+            self.addCleanup(worker.join, 5)
+            self.addCleanup(server.shutdown)
+
+            def request(route, headers=None):
+                client = HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+                try:
+                    client.request("GET", route, headers=headers or {})
+                    response = client.getresponse()
+                    return response.status, response.read(), dict(response.getheaders())
+                finally:
+                    client.close()
+
+            self.assertEqual(request("/")[0], 404)
+            self.assertEqual(request(path, {"Host": "example.test"})[0], 403)
+            self.assertIn(b"followup-filter", request(path)[1])
+            self.assertIn(b"followup-filter", request(path + "?lang=ar")[1])
+            self.assertIn(b"setInterval(refresh, 3000)", request(path + "dashboard.js")[1])
+            self.assertEqual(request(path + "tracker/tracker.json")[0], 404)
+            status, body, headers = request(path + "api")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["applications"], [])
+            self.assertEqual(request(path + "api", {"If-None-Match": headers["ETag"]})[0], 304)
+
+            data = fixture()
+            data["applications"] = [application()]
+            data["events"] = [event(kind="followup_sent")]
+            relative_file = "applications/archive/example cv.txt"
+            submitted = root / relative_file
+            submitted.write_bytes(b"Synthetic submitted version")
+            data["applications"][0]["submitted_files"] = [
+                {"path": relative_file, "sha256": w.digest(submitted.read_bytes()), "version": "v1"}
+            ]
+            w.update_tracker(root, data, w.read_tracker(root)[1])
+            status, body, headers = request(path + "api", {"If-None-Match": headers["ETag"]})
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["applications"][0]["followups_sent"], 1)
+            self.assertEqual(headers["Cache-Control"], "no-store")
+            download = path + "file?" + urlencode({"application": "A1", "path": relative_file})
+            status, body, download_headers = request(download)
+            self.assertEqual(status, 200)
+            self.assertEqual(body, submitted.read_bytes())
+            self.assertIn("attachment", download_headers["Content-Disposition"])
+            self.assertEqual(request(path + "file?" + urlencode({"application": "A1", "path": "tracker/tracker.json"}))[0], 404)
+            submitted.write_bytes(b"A different version")
+            self.assertEqual(request(download)[0], 409)
+            tracker = root / "tracker/tracker.json"
+            tracker.write_bytes(b"damaged")
+            self.assertEqual(request(path + "api")[0], 503)
+            w.restore_tracker(root, w.initial(), w.digest(b"damaged"))
+            status, body, _ = request(path + "api", {"If-None-Match": headers["ETag"]})
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["summary"]["applications"], 0)
 
 
 if __name__ == "__main__":

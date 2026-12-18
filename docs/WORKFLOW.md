@@ -93,9 +93,13 @@ Prioritise deadlines, document requests, tomorrow's interviews, offer decisions 
 
 Separate an inbox review from a decision to contact the employer. Use the candidate's preferred weekly batch day. Respect employer deadlines and promised response windows; do not chase before screening begins. Recheck fresh Inbox/Sent/portal before sending or recommending a draft. Suppress status follow-ups after rejection or an active interview invitation; reimbursement claims remain separate. Do not repeatedly chase silence. Drafts never authorise sending.
 
+After an actual follow-up is confirmed, save a `followup_sent` event linked to the application, with its send date/time (or unknown) and Sent-message or candidate-confirmation evidence. Reconcile message/event IDs before recording a further send, and complete the relevant review action when appropriate. Keep the application status independent of follow-up activity.
+
 ## Weekly improvement
 
 Begin with a short list of new replies, overdue work and upcoming interview or application deadlines. Use `scripts/workspace.py next` to show saved actions or sort an existing tracker by date. This is a local view of saved records. Reading an inbox and scheduling checks need separate tool access and user consent.
+
+For the kit's local tracker, offer the dashboard command from [the setup guide](INSTALLATION.md). While open, its English, German and Arabic views refresh from the current tracker. Use the application status, month, follow-up and search filters to review specific groups.
 
 Compare submission cohorts at similar ages and by role family/channel. Keep recent applications separate from mature ones. Report submissions, pending, preliminary interest, invitations, completed interviews and offers as distinct measures. Show numerator, denominator, observation date and ambiguous cases. Never infer rejection causes without employer evidence.
 

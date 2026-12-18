@@ -61,7 +61,11 @@ Prioritise deadlines, document requests, imminent interviews, offer decisions an
 
 Keep inbox reviews separate from contact decisions. Batch on the candidate's chosen day; respect screening dates and promised windows. Recheck fresh replies/Sent/portal before recommending a chase, suppress obsolete drafts after rejection/invitation and do not repeatedly chase silence. Reimbursement claims remain separate. Drafting never authorises sending.
 
+When the candidate confirms a follow-up was sent or a matching Sent message is available, record one application-linked `followup_sent` event with the actual send date (or unknown) and specific evidence. Reconcile it with existing events and update the applicable review action. The optional local dashboard can then show confirmed follow-ups independently of current application status.
+
 Start the weekly view with new replies and overdue or upcoming actions. Use the optional tracker's `next` command for saved actions, or sort the existing list by due date. Then compare cohorts of similar ages by role family/channel when enough data exists. Report denominators and observation date. Separate interviews and offers from receipts and recent pending applications. Do not infer rejection causes without evidence.
+
+Offer to open the optional local dashboard if the candidate uses the kit's JSON tracker. Run `python scripts/workspace.py dashboard --root <private-workspace>` from the kit, adding `--language en`, `--language de` or `--language ar` if requested. It opens a private browser view and reads tracker updates automatically while its local server is running.
 
 ## State and boundaries
 

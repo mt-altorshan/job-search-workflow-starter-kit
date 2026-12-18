@@ -41,7 +41,9 @@ There is one original application record per canonical equivalent-vacancy group.
 
 Required: `id`, `application_id` (text/null), `vacancy_id` (text/null), `type` (nonempty text), `occurred_at` (date/time/null), `recorded_at` (timestamp), `evidence`, `details` (JSON object).
 
-At least one valid application or vacancy link is required: unlinked events are orphans and fail. If both links are supplied, their canonical vacancy must agree. Recommended types include `shown`, `selected`, `documents_prepared`, `submission_confirmed`, `interview_invited`, `interview_completed`, `offer_received`, `offer_accepted`, `rejected`, `portal_failed`. An event alone does not add an application.
+At least one valid application or vacancy link is required: unlinked events are orphans and fail. If both links are supplied, their canonical vacancy must agree. Recommended types include `shown`, `selected`, `documents_prepared`, `submission_confirmed`, `followup_sent`, `interview_invited`, `interview_completed`, `offer_received`, `offer_accepted`, `rejected`, `portal_failed`. An event alone does not add an application.
+
+Record `followup_sent` with the actual application ID, the send date/time (or null if unknown), and evidence from the Sent message (`sent_email`) or explicit candidate confirmation (`candidate_confirmation`). Each event represents one actual send. On retry or inbox review, reconcile existing event and message IDs before adding a new event. Preserve application status separately. The dashboard recognises `followup_sent` and the existing spelling `follow_up_sent` when they have an application link and the specified evidence.
 
 An `interview_completed` event needs a non-null `application_id` and candidate-confirmation or interview-notes evidence about attendance. An `offer_accepted` event needs a non-null `application_id` and candidate-confirmation, Sent-email or signed-document evidence about acceptance. A submission confirmation, interview calendar entry or offer letter alone is insufficient. Evidence is a provenance reference; the agent and candidate must still read it and verify its meaning. The validator does not interpret message contents or determine legal obligations.
 
@@ -58,6 +60,8 @@ Applications count reconciled submission records, not vacancies or events. Uniqu
 ## What needs attention
 
 Run `python scripts/workspace.py next --root /path/to/private-job-search` for a read-only list of your saved actions. It shows overdue and today's work, upcoming items, actions without dates, and items on hold. Completed, cancelled and superseded actions stay in the tracker history.
+
+Run `python scripts/workspace.py dashboard --root /path/to/private-job-search` for a browser dashboard of the same tracker. It refreshes every three seconds while open, including after a successful update or restore. The Follow-up sent filter uses confirmed send events and can be combined with application status, submission month and search.
 
 The default window is seven calendar days including today. Use `--as-of YYYY-MM-DD` to choose a review date, `--days` to change the window, and `--json` if another tool needs the results. A timestamp is grouped by the local date written in the record. The report shows its original time, offset and recorded time zone. The command reads the tracker only. Email and calendar updates come from your assistant or the replies you give it.
 

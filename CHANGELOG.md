@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.0-rc.8 — 18 December 2026
+
+### Live application dashboard
+
+- Add a private browser dashboard powered by the existing local tracker. Open it with `workspace.py dashboard`. It refreshes every three seconds while running.
+- Add English, German and Arabic interface languages, right-to-left Arabic, responsive layouts for wide and narrow browser windows, and print/PDF support.
+- Show application counts, current outcomes, monthly submission history, pending ages, active selection processes and offers.
+- Show upcoming interviews, deadlines and other saved actions alongside overdue, undated and held tasks.
+- Add a searchable, paginated application register with combined status, month and **Follow-up sent** filters.
+- Record confirmed follow-up sends as application-specific events, preserving application status independently. Display the latest known send date and follow-up coverage.
+- Link recorded submitted CVs and motivation letters to downloadable document versions, checking their stored checksums when available.
+
+### Setup and maintenance
+
+- Extend the English, German and Arabic README, starter instructions and quick-start guide to explain the dashboard and sent follow-up tracking.
+- Keep tracker schema 1.1 and existing update, restore and backup procedures. The dashboard reads current state and recovers when the tracker is restored.
+- Add dashboard files to the public package allow-list and regenerate package integrity checks.
+- Add tests for confirmed-send filtering, read-only updates, restoration, and version-checked document downloads. Verify the three-language interface and live refresh in a local browser.
+
 ## 1.0.0-rc.7 — Unreleased
 
 - Simplify the English, German and Arabic onboarding. Add a first CV interview for candidates who start without one.

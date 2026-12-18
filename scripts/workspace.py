@@ -1,19 +1,22 @@
-"""Private job-search tracker. Python 3.10+ standard library; no network calls."""
+"""Private job-search tracker and local dashboard. Python 3.10+ standard library."""
 from __future__ import annotations
 import argparse
 from collections import Counter
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
 import os
 from pathlib import Path, PurePosixPath
 import re
+import secrets
 import sys
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 import uuid
+import webbrowser
 
 SCHEMA_VERSION = "1.1"
 MAX_BYTES = 8 * 1024 * 1024
@@ -488,6 +491,145 @@ def read_tracker(root):
     return validate(loads(raw)), digest(raw)
 
 
+def dashboard_snapshot(data, sha, as_of):
+    """Build the dashboard from confirmed applications and their saved events."""
+    vacancies = {v["id"]: v for v in data["vacancies"]}
+    followups = {}
+    for event in data["events"]:
+        if (event["type"] in {"followup_sent", "follow_up_sent"}
+                and event["application_id"] is not None
+                and any(item["type"] in {"sent_email", "candidate_confirmation"} for item in event["evidence"])):
+            followups.setdefault(event["application_id"], []).append(event)
+    rows = []
+    for app in data["applications"]:
+        vacancy = vacancies[app["vacancy_id"]]
+        sent = followups.get(app["id"], [])
+        dates = [event["occurred_at"] for event in sent if event["occurred_at"]]
+        rows.append({
+            "id": app["id"], "employer": vacancy["employer"], "title": vacancy["title"],
+            "worksite": app.get("submitted_location") or vacancy["worksite"],
+            "url": vacancy["url"], "reference": vacancy["reference"],
+            "submitted_at": app["submitted_at"], "status": app["status"], "status_at": app["status_at"],
+            "followups_sent": len(sent), "last_followup_at": max(dates, default=None),
+            "submitted_files": [item["path"] for item in app["submitted_files"]],
+        })
+    rows.sort(key=lambda row: (row["submitted_at"] or "", row["id"]), reverse=True)
+    return {
+        "revision": sha, "updated_at": data["updated_at"], "as_of": as_of.isoformat(),
+        "summary": summary(data), "applications": rows, "attention": attention(data, as_of, 7),
+    }
+
+
+def dashboard_server(root, port=0):
+    """Serve dashboard assets, a read-only tracker view and recorded submitted files."""
+    root = private_root(root)
+    read_tracker(root)
+    token = secrets.token_urlsafe(24)
+    prefix = "/" + token + "/"
+    assets = {
+        prefix: ("index.html", "text/html; charset=utf-8"),
+        prefix + "styles.css": ("styles.css", "text/css; charset=utf-8"),
+        prefix + "dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
+    }
+    asset_root = REPO / "dashboard"
+    content = {route: (asset_root.joinpath(name).read_bytes(), mime) for route, (name, mime) in assets.items()}
+
+    class DashboardHandler(BaseHTTPRequestHandler):
+        def log_message(self, _format, *args):
+            # The private URL need not appear in an access log.
+            pass
+
+        def respond(self, status, body=b"", mime="text/plain; charset=utf-8", etag=None, filename=None):
+            self.send_response(status)
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy",
+                             "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                             "connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+            if etag:
+                self.send_header("ETag", etag)
+            if filename:
+                self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(filename, safe=""))
+            self.end_headers()
+            if body:
+                self.wfile.write(body)
+
+        def do_GET(self):
+            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+                self.respond(403, b"Local access only")
+                return
+            request = urlsplit(self.path)
+            route = request.path
+            if route in content:
+                body, mime = content[route]
+                self.respond(200, body, mime)
+            elif route == prefix + "api":
+                try:
+                    data, sha = read_tracker(root)
+                    as_of = date.today()
+                    etag = '"' + sha + "-" + as_of.isoformat() + '"'
+                    if self.headers.get("If-None-Match") == etag:
+                        self.respond(304, etag=etag)
+                        return
+                    body = serialise(dashboard_snapshot(data, sha, as_of))
+                    self.respond(200, body, "application/json; charset=utf-8", etag=etag)
+                except (OSError, ValueError, TypeError, RecursionError):
+                    self.respond(503, b"Tracker unavailable")
+            elif route == prefix + "file":
+                self.download_file(parse_qs(request.query))
+            else:
+                self.respond(404, b"Not found")
+
+        def download_file(self, query):
+            app_id = query.get("application", [])
+            file_path = query.get("path", [])
+            if len(app_id) != 1 or len(file_path) != 1:
+                self.respond(404, b"Not found")
+                return
+            try:
+                data, _ = read_tracker(root)
+                record = next((app for app in data["applications"] if app["id"] == app_id[0]), None)
+                if record is None:
+                    self.respond(404, b"Not found")
+                    return
+                recorded = next((item for item in record["submitted_files"] if item["path"] == file_path[0]), None)
+                if recorded is None:
+                    self.respond(404, b"Not found")
+                    return
+                target = safe_child(root, recorded["path"])
+                if not target.is_file() or target.stat().st_nlink > 1:
+                    self.respond(404, b"Not found")
+                    return
+                raw = target.read_bytes()
+                if recorded["sha256"] and digest(raw) != recorded["sha256"]:
+                    self.respond(409, b"The recorded file version has changed")
+                    return
+                self.respond(200, raw, "application/octet-stream", filename=target.name)
+            except (OSError, ValueError, TypeError, RecursionError):
+                self.respond(404, b"Not found")
+
+    server = ThreadingHTTPServer(("127.0.0.1", port), DashboardHandler)
+    return server, f"http://127.0.0.1:{server.server_port}{prefix}"
+
+
+def open_dashboard(root, port, open_browser, language=None):
+    server, url = dashboard_server(root, port)
+    if language:
+        url += "?lang=" + language
+    with server:
+        print(f"Dashboard: {url}", flush=True)
+        print("Keep this terminal open for live updates. Press Ctrl+C to stop.", flush=True)
+        if open_browser:
+            webbrowser.open(url)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
 def update_tracker(root, replacement, expected_sha256):
     """Compare-and-swap under a cooperative lock; backup must succeed first."""
     validate(replacement)
@@ -541,17 +683,28 @@ def restore_tracker(root, replacement, expected_sha256):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["init", "validate", "summary", "next", "update", "restore"])
+    parser.add_argument("command", choices=["init", "validate", "summary", "next", "update", "restore", "dashboard"])
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--expected-sha256")
     parser.add_argument("--as-of", help="Local date for next, YYYY-MM-DD (default: today)")
     parser.add_argument("--days", type=int, help="Look-ahead days for next, including today (default: 7)")
     parser.add_argument("--json", action="store_true", help="Show the next report as JSON")
+    parser.add_argument("--port", type=int, help="Local dashboard port (default: automatic)")
+    parser.add_argument("--no-browser", action="store_true", help="Print the dashboard URL without launching a browser")
+    parser.add_argument("--language", choices=["en", "de", "ar"], help="Initial dashboard language")
     a = parser.parse_args()
     try:
         if a.command != "next" and (a.as_of is not None or a.days is not None or a.json):
             raise ValueError("--as-of, --days and --json apply only to next")
+        if a.command != "dashboard" and (a.port is not None or a.no_browser or a.language is not None):
+            raise ValueError("--port, --no-browser and --language apply only to dashboard")
+        if a.command == "dashboard":
+            port = a.port if a.port is not None else 0
+            if not 0 <= port <= 65535:
+                raise ValueError("--port must be between 0 and 65535")
+            open_dashboard(a.root, port, not a.no_browser, a.language)
+            return 0
         if a.command == "next":
             days = a.days if a.days is not None else 7
             if days < 1:

@@ -32,6 +32,8 @@ Review and send your own applications and emails. Keep your original documents a
 
 To pick up later, say: “Read my saved preferences and application list. Tell me where I left off and what is due next.” Background inbox checks need a separate setup. [Optional tracker and tool setup](docs/INSTALLATION.md)
 
+**Open your dashboard.** If you use the kit's local tracker, say “Open my dashboard in English, German or Arabic.” It updates automatically while open. After you send a follow-up, tell the assistant so it can record the send and show it under the Follow-up sent filter.
+
 ## Deutsch
 
 ### Öffne einen Chat und teile, was du hast
@@ -62,6 +64,8 @@ Prüfe und verschicke deine Bewerbungen und E-Mails selbst. Bewahre die Original
 
 Wenn du später weitermachst, frag: „Lies meine gespeicherten Wünsche und meine Bewerbungsliste. Sag mir, wo ich aufgehört habe und was als Nächstes ansteht.“ Eine automatische Postfachprüfung im Hintergrund braucht eine separate Einrichtung. [Optionale Einrichtung auf Englisch](docs/INSTALLATION.md)
 
+**Öffne deine Bewerbungsübersicht.** Wenn du die lokale Bewerbungsliste des Pakets nutzt, sag „Öffne meine Bewerbungsübersicht auf Englisch, Deutsch oder Arabisch.“ Sie aktualisiert sich automatisch, solange sie geöffnet ist. Sag dem Assistenten, wenn du eine Nachfrage verschickt hast, damit sie unter „Nachfrage gesendet“ erscheint.
+
 ## العربية
 
 ### افتح محادثة وشارك ما لديك
@@ -91,3 +95,5 @@ Wenn du später weitermachst, frag: „Lies meine gespeicherten Wünsche und mei
 راجع طلباتك ورسائلك وأرسلها بنفسك. احتفظ بأصول مستنداتك واحفظ السيرة الذاتية والمسودات وقائمة الطلبات في مجلد خاص خارج الحزمة. إذا لم يستطع المساعد حفظ الملفات هناك، اطلب نسخة قابلة للتنزيل أو انسخ النص بنفسك. شارك المعلومات اللازمة فقط واحتفظ بكلمات المرور ورموز الدخول وأرقام الهوية لنفسك.
 
 للمتابعة لاحقًا، قل: «اقرأ تفضيلاتي المحفوظة وقائمة طلباتي، وأخبرني أين توقفت وما الذي يحين موعده قريبًا.» تتطلب المراجعة التلقائية للبريد في الخلفية إعدادًا منفصلًا. [دليل الإعداد الاختياري بالإنجليزية](docs/INSTALLATION.md)
+
+**افتح لوحة متابعة طلباتك.** إذا كنت تستخدم سجل الطلبات المحلي للحزمة، قل «افتح لوحة متابعة طلباتي بالإنجليزية أو الألمانية أو العربية». تتحدّث تلقائيًا ما دامت مفتوحة. أخبر المساعد عندما ترسل رسالة متابعة حتى يسجل إرسالها وتظهر ضمن فلتر «تم إرسال متابعة».

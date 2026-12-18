@@ -32,6 +32,24 @@ which tools you can use.
 
 [Prompts for each step](START_HERE.md) · [See a worked example](docs/DEMO.md) · [Optional tracker and tool setup](docs/INSTALLATION.md)
 
+### Open your live application dashboard
+
+After you have created your private application tracker, ask your assistant:
+
+> Open my job search dashboard in English, German or Arabic.
+
+The dashboard opens in your browser and checks your tracker every three seconds while it is running. You can:
+
+- See how many applications are pending, in progress, rejected or accepted, and review monthly progress.
+- Find upcoming interviews, deadlines, overdue tasks, requests for documents and recorded offers.
+- Search by employer, role, location or application ID. Combine filters for status, submission month and **Follow-up sent**.
+- Open the recorded application documents from each job and print or save your dashboard as a PDF.
+- Switch between English, German and Arabic, including right-to-left Arabic. The layout adapts to your browser window.
+
+When you send a follow-up, tell your assistant so it can record the confirmed send. You can then use the follow-up filter to decide which applications still need attention.
+
+The dashboard uses the kit's optional local Python tracker. Ask your assistant to set it up or follow the [step-by-step dashboard setup](docs/INSTALLATION.md#live-application-dashboard). Keep the terminal running while you use the dashboard.
+
 ## Deutsch
 
 Dieses Paket hilft dir, mit einem KI-Assistenten passende Stellen zu finden und deine Bewerbungen im Blick zu behalten. Es ist für alle gedacht, die Arbeit suchen: zum Beispiel für Studierende, Menschen nach dem Abschluss, beim Berufswechsel oder beim Wiedereinstieg. Erfahrungen aus einem Job, einer Ausbildung, einem Kurs, einem Projekt oder dem Ehrenamt können hilfreich sein.
@@ -61,6 +79,24 @@ bevor du Bewerbungen vorbereitest. Sag mir, welche Werkzeuge du nutzen kannst.
 **Du entscheidest, was verschickt wird.** Prüfe und versende deine Bewerbungen und E-Mails selbst. Das Paket arbeitet mit deinem Assistenten, wenn du es nutzt. Die automatische Suche nach neuen Nachrichten im Hintergrund braucht eine separate Einrichtung. Eingetragene Kalendererinnerungen können dich zum gewählten Zeitpunkt benachrichtigen.
 
 [Beispielsätze für jeden Schritt](START_HERE.md#deutsch) · [Praxisbeispiel auf Englisch](docs/DEMO.md) · [Optionale Einrichtung auf Englisch](docs/INSTALLATION.md)
+
+### Öffne deine Live-Bewerbungsübersicht
+
+Sobald deine private Bewerbungsliste eingerichtet ist, kannst du deinen Assistenten bitten:
+
+> Öffne meine Bewerbungsübersicht auf Englisch, Deutsch oder Arabisch.
+
+Die Übersicht öffnet sich im Browser und prüft deine Bewerbungsliste alle drei Sekunden, solange sie läuft. Du kannst:
+
+- Sehen, wie viele Bewerbungen ausstehen, im Auswahlverfahren sind, abgelehnt wurden oder zu einem angenommenen Angebot geführt haben. Sieh dir auch den monatlichen Verlauf an.
+- Bevorstehende Gespräche, Fristen, überfällige Aufgaben, Unterlagenanfragen und erfasste Angebote finden.
+- Nach Arbeitgeber, Stelle, Ort oder Kennung suchen. Filter nach Status, Bewerbungsmonat und **Nachfrage gesendet** kombinieren.
+- Die erfassten Bewerbungsunterlagen zu jeder Stelle öffnen und deine Übersicht drucken oder als PDF speichern.
+- Zwischen Englisch, Deutsch und Arabisch wechseln. Arabisch wird von rechts nach links angezeigt, und die Übersicht passt sich deinem Browserfenster an.
+
+Sag deinem Assistenten, sobald du eine Nachfrage verschickt hast, damit er den bestätigten Versand erfasst. Mit dem Nachfragefilter siehst du, bei welchen Bewerbungen noch etwas ansteht.
+
+Die Übersicht verwendet die optionale lokale Bewerbungsliste des Pakets mit Python. Bitte den Assistenten um die Einrichtung oder folge der [Einrichtungsanleitung auf Englisch](docs/INSTALLATION.md#live-application-dashboard). Lass das Terminal geöffnet, solange du die Übersicht nutzt.
 
 ## العربية
 
@@ -92,12 +128,30 @@ bevor du Bewerbungen vorbereitest. Sag mir, welche Werkzeuge du nutzen kannst.
 
 [أمثلة لما تطلبه في كل خطوة](START_HERE.md#العربية) · [مثال عملي بالإنجليزية](docs/DEMO.md) · [دليل الإعداد الاختياري بالإنجليزية](docs/INSTALLATION.md)
 
+### افتح لوحة المتابعة المباشرة
+
+بعد إعداد سجل طلبات التوظيف الخاص بك، اطلب من مساعدك:
+
+> افتح لوحة متابعة طلباتي بالإنجليزية أو الألمانية أو العربية.
+
+تفتح اللوحة في متصفحك وتتحقق من سجل الطلبات كل ثلاث ثوانٍ أثناء تشغيلها. يمكنك:
+
+- معرفة عدد الطلبات قيد الانتظار أو قيد الاختيار أو المرفوضة أو التي انتهت بقبول عرض عمل، ومراجعة التقدم الشهري.
+- معرفة المقابلات القادمة والمواعيد النهائية والمهام المتأخرة وطلبات المستندات والعروض المسجلة.
+- البحث باسم جهة العمل أو الوظيفة أو الموقع أو المعرّف، والجمع بين فلاتر الحالة وشهر التقديم و**تم إرسال متابعة**.
+- فتح مستندات التقديم المسجلة لكل وظيفة وطباعة اللوحة أو حفظها بصيغة PDF.
+- التبديل بين الإنجليزية والألمانية والعربية، مع دعم اتجاه العرض من اليمين إلى اليسار بالعربية وتصميم يتكيف مع حجم نافذة المتصفح.
+
+أخبر مساعدك عندما ترسل رسالة متابعة حتى يسجل الإرسال المؤكد. يمكنك بعدها استخدام فلتر المتابعة لمعرفة الطلبات التي ما زالت تحتاج إلى اهتمامك.
+
+تستخدم اللوحة سجل الطلبات المحلي الاختياري للحزمة الذي يعمل باستخدام Python. اطلب من المساعد إعداده أو اتبع [دليل إعداد اللوحة بالإنجليزية](docs/INSTALLATION.md#live-application-dashboard). أبقِ نافذة الأوامر مفتوحة أثناء استخدام اللوحة.
+
 ---
 
 <details>
 <summary>Project details, developer checks, and licence</summary>
 
-Current candidate: `1.0.0-rc.7`. The previous `rc.6` passed [GitHub validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47236882368) on Windows, Ubuntu, and macOS. See the [release report](RELEASE_REPORT.md) for current evidence. The optional local tracker uses Python 3.10+ and keeps its files on your computer.
+Current candidate: `1.0.0-rc.8`. The dashboard uses Python 3.10+ and keeps your tracker on your computer. See the [changelog](CHANGELOG.md) for the project's development and the [release report](RELEASE_REPORT.md) for validation results.
 
 - [Workflow instructions](docs/WORKFLOW.md) and [tracker format and recovery](docs/TRACKER_SCHEMA.md)
 - [Privacy and security](SECURITY.md), [contributing](CONTRIBUTING.md), and [release report](RELEASE_REPORT.md)

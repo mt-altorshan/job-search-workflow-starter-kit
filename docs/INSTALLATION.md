@@ -12,6 +12,7 @@ Download and extract the [kit ZIP](https://github.com/mt-altorshan/job-search-wo
 py -3 scripts/workspace.py init --root "$HOME\Documents\MyJobSearchPrivate"
 py -3 scripts/workspace.py summary --root "$HOME\Documents\MyJobSearchPrivate"
 py -3 scripts/workspace.py next --root "$HOME\Documents\MyJobSearchPrivate"
+py -3 scripts/workspace.py dashboard --root "$HOME\Documents\MyJobSearchPrivate"
 ```
 
 To enable native local skill discovery, copy the entire kit folder to a **new, non-existing** user skill folder. The `Copy-Item` destination below must not already contain another installation:
@@ -33,6 +34,7 @@ Use the [official CLI installation](https://learn.chatgpt.com/docs/cli), or your
 python3 scripts/workspace.py init --root "$HOME/MyJobSearchPrivate"
 python3 scripts/workspace.py summary --root "$HOME/MyJobSearchPrivate"
 python3 scripts/workspace.py next --root "$HOME/MyJobSearchPrivate"
+python3 scripts/workspace.py dashboard --root "$HOME/MyJobSearchPrivate"
 ```
 
 Optional native skill installation, from this kit's root:
@@ -45,6 +47,14 @@ cp -R . "$destination"
 ```
 
 Current official documentation describes user skills under `$HOME/.agents/skills` and repo skills under `.agents/skills`. Older managed clients may have different locations; use their documented installer or supply the file directly. Do not copy a populated private workspace into a skill folder. [Official skill documentation](https://learn.chatgpt.com/docs/build-skills).
+
+## Live application dashboard
+
+The `dashboard` command opens your default browser. Use the language selector for English, Deutsch or العربية. It shows application totals, current statuses, the next week's saved actions, monthly submissions, pending ages, offers and a searchable application list. Filter by status, month or **Follow-up sent**.
+
+Keep the terminal running while you use the dashboard. It checks the tracker every three seconds and preserves the selected language and filters when records change. To stop it, close the terminal or press Ctrl+C. If the browser does not open, copy the printed local URL into it. Add `--no-browser` to print the URL only, or `--language en`, `--language de` or `--language ar` to choose the starting language.
+
+The dashboard uses the local JSON tracker and standard Python, with the browser as the interface. It serves a read-only view over a private loopback address. Open **Submitted files** in an application row to download its recorded document versions. If a recorded file is missing or its stored checksum no longer matches, the download fails. Email and calendar updates still come from the assistant and the replies you provide.
 
 ## Configuration
 
