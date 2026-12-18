@@ -6,7 +6,7 @@
   "runtime": "Python 3.10+ standard library; no runtime package dependencies",
   "files": {
     ".gitattributes": "300cadbe4ba1541ca7aa2d173e435bf46c9eb9f17d3406d7c82eb585f2918df0",
-    ".github/workflows/test.yml": "f8e52127824623e267b3cf0fb37bd91049980280dcee3875c4f431c8637f03f7",
+    ".github/workflows/test.yml": "f000267fd692f56f147b991d5e1dc3bcd6fd4f79fce8ceaf204ddfc2b0d397f6",
     ".gitignore": "73b64200a5b5f02fddbed0dba6b5aff5780cb6c58be177d976e7a917e3e7f21f",
     "CHANGELOG.md": "9f8973801aedc69cec93452f57aa98b74a2621ac033e8406bf0a102342c5e2da",
     "CONTRIBUTING.md": "48645cbd3527511573fb1d0bf46302d9875dc189fd465a084198f8f1d08f9257",
