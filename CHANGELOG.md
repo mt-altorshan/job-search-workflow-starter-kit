@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.9 — 19 December 2026
+
+- Add a prominent **Applications per month** bar chart below the dashboard's main statistics, with the exact count for each calendar month and a year selector.
+- Show the selected year's total and count applications with unknown submission dates separately. Keep the chosen year while live tracker updates arrive.
+- Localise the chart in English, German and Arabic, including right-to-left rendering and a compact layout for narrow screens.
+- Update the multilingual README and starter instructions. Verify historical, zero-count and undated applications, language switching and live updates in the browser.
+
 ## 1.0.0-rc.8 — 18 December 2026
 
 ### Live application dashboard

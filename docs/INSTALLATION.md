@@ -50,7 +50,7 @@ Current official documentation describes user skills under `$HOME/.agents/skills
 
 ## Live application dashboard
 
-The `dashboard` command opens your default browser. Use the language selector for English, Deutsch or العربية. It shows application totals, current statuses, the next week's saved actions, monthly submissions, pending ages, offers and a searchable application list. Filter by status, month or **Follow-up sent**.
+The `dashboard` command opens your default browser. Use the language selector for English, Deutsch or العربية. It shows application totals, current statuses, the next week's saved actions, pending ages, offers and a searchable application list. The **Applications per month** chart shows the confirmed submission count for every month and lets you select a year. Unknown submission dates are counted separately. Filter the application list by status, month or **Follow-up sent**.
 
 Keep the terminal running while you use the dashboard. It checks the tracker every three seconds and preserves the selected language and filters when records change. To stop it, close the terminal or press Ctrl+C. If the browser does not open, copy the printed local URL into it. Add `--no-browser` to print the URL only, or `--language en`, `--language de` or `--language ar` to choose the starting language.
 

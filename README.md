@@ -40,7 +40,7 @@ After you have created your private application tracker, ask your assistant:
 
 The dashboard opens in your browser and checks your tracker every three seconds while it is running. You can:
 
-- See how many applications are pending, in progress, rejected or accepted, and review monthly progress.
+- See how many applications are pending, in progress, rejected or accepted. The **Applications per month** chart shows each month's confirmed submissions and lets you select a year.
 - Find upcoming interviews, deadlines, overdue tasks, requests for documents and recorded offers.
 - Search by employer, role, location or application ID. Combine filters for status, submission month and **Follow-up sent**.
 - Open the recorded application documents from each job and print or save your dashboard as a PDF.
@@ -88,7 +88,7 @@ Sobald deine private Bewerbungsliste eingerichtet ist, kannst du deinen Assisten
 
 Die Übersicht öffnet sich im Browser und prüft deine Bewerbungsliste alle drei Sekunden, solange sie läuft. Du kannst:
 
-- Sehen, wie viele Bewerbungen ausstehen, im Auswahlverfahren sind, abgelehnt wurden oder zu einem angenommenen Angebot geführt haben. Sieh dir auch den monatlichen Verlauf an.
+- Sehen, wie viele Bewerbungen ausstehen, im Auswahlverfahren sind, abgelehnt wurden oder zu einem angenommenen Angebot geführt haben. Das Diagramm **Bewerbungen pro Monat** zeigt die bestätigten Bewerbungen jedes Monats und erlaubt die Auswahl eines Jahres.
 - Bevorstehende Gespräche, Fristen, überfällige Aufgaben, Unterlagenanfragen und erfasste Angebote finden.
 - Nach Arbeitgeber, Stelle, Ort oder Kennung suchen. Filter nach Status, Bewerbungsmonat und **Nachfrage gesendet** kombinieren.
 - Die erfassten Bewerbungsunterlagen zu jeder Stelle öffnen und deine Übersicht drucken oder als PDF speichern.
@@ -136,7 +136,7 @@ Die Übersicht verwendet die optionale lokale Bewerbungsliste des Pakets mit Pyt
 
 تفتح اللوحة في متصفحك وتتحقق من سجل الطلبات كل ثلاث ثوانٍ أثناء تشغيلها. يمكنك:
 
-- معرفة عدد الطلبات قيد الانتظار أو قيد الاختيار أو المرفوضة أو التي انتهت بقبول عرض عمل، ومراجعة التقدم الشهري.
+- معرفة عدد الطلبات قيد الانتظار أو قيد الاختيار أو المرفوضة أو التي انتهت بقبول عرض عمل. يعرض مخطط **طلبات التوظيف لكل شهر** عدد الطلبات المؤكدة في كل شهر، مع إمكانية اختيار السنة.
 - معرفة المقابلات القادمة والمواعيد النهائية والمهام المتأخرة وطلبات المستندات والعروض المسجلة.
 - البحث باسم جهة العمل أو الوظيفة أو الموقع أو المعرّف، والجمع بين فلاتر الحالة وشهر التقديم و**تم إرسال متابعة**.
 - فتح مستندات التقديم المسجلة لكل وظيفة وطباعة اللوحة أو حفظها بصيغة PDF.
@@ -151,7 +151,7 @@ Die Übersicht verwendet die optionale lokale Bewerbungsliste des Pakets mit Pyt
 <details>
 <summary>Project details, developer checks, and licence</summary>
 
-Current candidate: `1.0.0-rc.8`. The dashboard uses Python 3.10+ and keeps your tracker on your computer. See the [changelog](CHANGELOG.md) for the project's development and the [release report](RELEASE_REPORT.md) for validation results.
+Current candidate: `1.0.0-rc.9`. The dashboard uses Python 3.10+ and keeps your tracker on your computer. See the [changelog](CHANGELOG.md) for the project's development and the [release report](RELEASE_REPORT.md) for validation results.
 
 - [Workflow instructions](docs/WORKFLOW.md) and [tracker format and recovery](docs/TRACKER_SCHEMA.md)
 - [Privacy and security](SECURITY.md), [contributing](CONTRIBUTING.md), and [release report](RELEASE_REPORT.md)

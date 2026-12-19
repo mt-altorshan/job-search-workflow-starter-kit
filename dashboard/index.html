@@ -47,6 +47,25 @@
 
     <div id="kpis" class="kpis" aria-label="Application statistics" data-i18n-aria="statistics"></div>
 
+    <section class="panel monthly-volume" aria-labelledby="monthly-volume-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="monthly-volume-title" data-i18n="monthlyVolume">Applications per month</h2>
+          <p class="muted" data-i18n="monthlyVolumeNote">Confirmed applications by calendar month.</p>
+        </div>
+        <label class="year-control">
+          <span data-i18n="year">Year</span>
+          <select id="volume-year" disabled></select>
+        </label>
+      </div>
+      <div class="volume-total">
+        <strong id="volume-total">–</strong>
+        <span data-i18n="yearTotal">Applications in the selected year</span>
+      </div>
+      <ol id="volume-chart" class="volume-chart" aria-labelledby="monthly-volume-title"></ol>
+      <p id="volume-unknown" class="muted" hidden></p>
+    </section>
+
     <div class="grid">
       <section id="attention-panel" class="panel attention">
         <div class="panel-heading">

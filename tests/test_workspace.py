@@ -595,6 +595,8 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(request("/")[0], 404)
             self.assertEqual(request(path, {"Host": "example.test"})[0], 403)
             self.assertIn(b"followup-filter", request(path)[1])
+            self.assertIn(b'id="volume-year"', request(path)[1])
+            self.assertIn(b'id="volume-chart"', request(path)[1])
             self.assertIn(b"followup-filter", request(path + "?lang=ar")[1])
             self.assertIn(b"setInterval(refresh, 3000)", request(path + "dashboard.js")[1])
             self.assertEqual(request(path + "tracker/tracker.json")[0], 404)

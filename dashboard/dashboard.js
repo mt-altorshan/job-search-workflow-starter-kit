@@ -49,6 +49,11 @@ const copy = {
   sendCount: ["{n} confirmed sends", "{n} bestätigte Sendungen", "{n} عملية إرسال مؤكدة"],
   singleSend: ["1 confirmed send", "1 bestätigter Versand", "عملية إرسال مؤكدة واحدة"],
   lastSent: ["Last recorded send: {date}", "Letzter erfasster Versand: {date}", "آخر إرسال مسجل: {date}"],
+  monthlyVolume: ["Applications per month", "Bewerbungen pro Monat", "طلبات التوظيف لكل شهر"],
+  monthlyVolumeNote: ["Confirmed applications by calendar month.", "Bestätigte Bewerbungen nach Kalendermonat.", "الطلبات المؤكدة حسب الشهر."],
+  year: ["Year", "Jahr", "السنة"],
+  yearTotal: ["Applications in the selected year", "Bewerbungen im ausgewählten Jahr", "الطلبات في السنة المحددة"],
+  unknownMonthCount: ["Applications with unknown submission dates: {n}", "Bewerbungen mit unbekanntem Bewerbungsdatum: {n}", "الطلبات ذات تاريخ التقديم غير المعروف: {n}"],
   monthly: ["Monthly application history", "Bewerbungen nach Monaten", "سجل الطلبات الشهري"],
   monthlyNote: ["Grouped by submission month, using current status.", "Nach Bewerbungsmonat gruppiert, mit aktuellem Status.", "مرتبة حسب شهر التقديم مع الحالة الحالية."],
   month: ["Month", "Monat", "الشهر"],
@@ -147,6 +152,52 @@ function monthLabel(value) {
   if (!value) return t("unknown");
   return new Intl.DateTimeFormat(language, {year: "numeric", month: "long", timeZone: "UTC"})
     .format(new Date(value + "-01T00:00:00Z"));
+}
+
+function applicationsByMonth(rows) {
+  const months = new Map();
+  for (const app of rows) {
+    const month = app.submitted_at?.slice(0, 7) || "";
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(app);
+  }
+  return months;
+}
+
+function renderMonthlyVolume(byMonth) {
+  const currentYear = snapshot.as_of.slice(0, 4);
+  const recordedYears = [...new Set([...byMonth.keys()].filter(Boolean).map(month => month.slice(0, 4)))].sort();
+  const years = [...new Set([...recordedYears, currentYear])].sort().reverse();
+  const select = get("volume-year");
+  const previous = select.value;
+  const yearFormat = new Intl.NumberFormat(language, {useGrouping: false});
+  setOptions("volume-year", years.map(year => [year, yearFormat.format(Number(year))]));
+  if (!years.includes(previous)) select.value = recordedYears.at(-1) || currentYear;
+  select.disabled = false;
+
+  const months = Array.from({length: 12}, (_, index) => select.value + "-" + String(index + 1).padStart(2, "0"));
+  const counts = months.map(month => byMonth.get(month)?.length || 0);
+  const largest = Math.max(1, ...counts);
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  get("volume-total").textContent = n(total);
+  const chart = clear("volume-chart");
+  const shortMonth = new Intl.DateTimeFormat(language, {month: "short", timeZone: "UTC"});
+  for (const [index, month] of months.entries()) {
+    const column = node("li", "", "volume-column");
+    column.dataset.month = month;
+    column.title = monthLabel(month) + " · " + n(counts[index]);
+    const track = node("div", "", "volume-track");
+    const count = node("strong", n(counts[index]), "volume-count");
+    const bar = node("span", "", "volume-bar");
+    bar.style.setProperty("--share", (counts[index] / largest * 100) + "%");
+    bar.append(count);
+    track.append(bar);
+    column.append(track, node("span", shortMonth.format(new Date(month + "-01T00:00:00Z")), "volume-month"));
+    chart.append(column);
+  }
+  const unknown = byMonth.get("")?.length || 0;
+  get("volume-unknown").hidden = unknown === 0;
+  get("volume-unknown").textContent = t("unknownMonthCount", {n: n(unknown)});
 }
 
 function groupFor(status) {
@@ -306,12 +357,8 @@ function renderAnalytics() {
   followups.append(metric, meterRow(t("sent"), sent, rows.length, colors.active),
     meterRow(t("notSent"), rows.length - sent, rows.length, colors.closed));
 
-  const byMonth = new Map();
-  for (const app of rows) {
-    const month = app.submitted_at?.slice(0, 7) || "";
-    if (!byMonth.has(month)) byMonth.set(month, []);
-    byMonth.get(month).push(app);
-  }
+  const byMonth = applicationsByMonth(rows);
+  renderMonthlyVolume(byMonth);
   const monthly = clear("monthly");
   for (const [month, applications] of [...byMonth].sort(([a], [b]) => b.localeCompare(a))) {
     const row = node("tr");
@@ -477,6 +524,9 @@ get("language").addEventListener("change", event => {
   url.searchParams.set("lang", language);
   history.replaceState(null, "", url);
   render();
+});
+get("volume-year").addEventListener("change", () => {
+  if (snapshot) renderMonthlyVolume(applicationsByMonth(snapshot.applications));
 });
 for (const id of ["search", "status-filter", "month-filter", "followup-filter"]) {
   get(id).addEventListener(id === "search" ? "input" : "change", () => {

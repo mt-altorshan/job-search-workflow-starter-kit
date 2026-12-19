@@ -1,8 +1,8 @@
 # Release candidate validation
 
-Version: **1.0.0-rc.8**. Prepared 18 December 2026. This candidate adds a live local application dashboard in English, German and Arabic, confirmed follow-up filtering, and recorded document downloads. Tracker schema 1.1 remains in use.
+Version: **1.0.0-rc.9**. Prepared 19 December 2026. This candidate adds a monthly applications chart with a year selector to the live dashboard. Tracker schema 1.1 remains in use.
 
-Assessment: **validated on Windows, Ubuntu and Intel macOS**. Local tests, fictional demos, browser verification and package checks passed. GitHub run 10 completed all six jobs on the adjusted main workflow. The previous Apple Silicon jobs were cancelled without a runner assignment. Live connected-account testing remains pending.
+Assessment: **local monthly chart validation completed**. Local tests, fictional demos, browser verification and package checks cover the updated dashboard. The previous rc.8 passed all six jobs in GitHub runs 10 and 11 on Windows, Ubuntu and Intel macOS. The current revision's remote results are available in [GitHub Actions](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions). Live connected-account testing remains pending.
 
 ## Actual local results
 
@@ -33,12 +33,13 @@ Current validation environment is Windows, Python 3.12.14, standard library and 
 | Dashboard | Local browser view reflects tracker updates and restores; a temporarily invalid tracker is reported as unavailable. Confirmed sent follow-ups remain application-specific and independent of application status. |
 | Browser checks | English, German and right-to-left Arabic verified. Live refresh during a tracker update, combined filters, reload, narrow-screen layout and document download passed with fictional data. |
 | Recorded files | Download requires an application-linked path. Unrecorded paths are rejected; a changed file with a recorded checksum is refused. |
+| Applications per month | Browser checks verified exact monthly counts across two years, months with zero submissions, unknown submission dates, preservation of the selected year during a tracker update, empty tracker recovery, language switching and narrow-screen rendering. |
 
 The three skipped tests require actual symlink creation, which this Windows sandbox denies: public-file symlink rejection, tracker symlink rejection and symlinked-parent rejection. They remain enabled for capable hosts. These skips are not reported as passes. The underlying reparse-point predicate is exercised separately without special privileges.
 
 ## Remote CI evidence
 
-GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run 7 tested rc.7 commit `de374a4`. Run 8 tested the rc.8 dashboard commit `7c48b4c`. Run 9 tested the same dashboard source on the isolated Intel validation branch at commit `05cf566`, with only the runner matrix and corresponding package checksums adjusted. Run 10 tested the adjusted main workflow at commit `45f8ada`.
+GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run 7 tested rc.7 commit `de374a4`. Run 8 tested the rc.8 dashboard commit `7c48b4c`. Run 9 tested the same dashboard source on the isolated Intel validation branch at commit `05cf566`, with only the runner matrix and corresponding package checksums adjusted. Runs 10 and 11 tested the adjusted main workflow at commits `45f8ada` and `a75a7ae`.
 
 | Run | Result | Scope |
 |---|---|---|
@@ -50,6 +51,7 @@ GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47
 | [#8, rc.8 push](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50292376607) | Failure overall | All four Windows/Ubuntu jobs passed. Both Apple Silicon jobs were cancelled without an assigned runner |
 | [#9, rc.8 Intel macOS validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50294246256) | Success | Intel macOS 15: Python 3.10 and 3.12 passed every validation step |
 | [#10, rc.8 main validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50474056000) | Success | All six Windows/Ubuntu/Intel macOS × Python 3.10/3.12 jobs passed |
+| [#11, rc.8 final validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50474505231) | Success | All six jobs passed |
 
 GitHub reported that macOS hosted runners could not acquire the jobs in run 4. The later successful runs retained the same operating systems.
 
@@ -81,7 +83,7 @@ The [first CV and replies demo](docs/DEMO.md) adds a returning job seeker with n
 
 - **Runtime:** Python 3.10+ for the optional tracker, release helpers and dashboard. A browser displays the dashboard. An agent may read `SKILL.md` without Python or native skills.
 - **Development:** Git enables ignore/tracked-file tests; tests report skips if Git is absent. Native-skill YAML validation uses the host's skill tooling, not a kit runtime dependency.
-- **CI:** Run 10 passed the adjusted Windows, Ubuntu and Intel macOS matrix, including the dashboard tests and existing fictional demos. Apple Silicon validation remains available through a manual run.
+- **CI:** Runs 10 and 11 passed the adjusted Windows, Ubuntu and Intel macOS matrix, including the dashboard tests and existing fictional demos. See [current validation runs](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions) for rc.9. Apple Silicon validation remains available through a manual run.
 - **Connected accounts:** Use a dedicated test inbox and calendar to verify the real connector permissions and calendar writes. The local demo uses simulated account operations.
 - **Security boundary:** Deny-by-default Git rules reduce mistakes; deliberate force-adds, private text pasted into allowed files, hostile workspace owners or compromised tools remain outside that guarantee. Backups are private and unencrypted; retention is manual. Atomic-update guarantees assume cooperative writers and a trusted local filesystem.
 - **Licensing:** MIT is included for the code, templates and workflow. Candidate documents are not included. Maintainer approval is still required before publication.

@@ -57,6 +57,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 h2 { font-size: 20px; letter-spacing: -.2px; margin: 0 0 8px; line-height: 1.35; }
 .panel p { margin: 4px 0 14px; }
 .panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.monthly-volume { margin-top: 16px; }
+.year-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.volume-total { display: flex; align-items: baseline; gap: 10px; }
+.volume-total strong { font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.volume-total span { color: var(--muted); font-size: 13px; }
+.volume-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 18px 0 6px; list-style: none; }
+.volume-column { display: grid; grid-template-rows: 138px auto; gap: 7px; text-align: center; min-width: 0; }
+.volume-track { display: flex; justify-content: center; align-items: flex-end; padding-top: 27px; border-bottom: 1px solid var(--line); }
+.volume-bar { position: relative; width: min(72%, 56px); height: var(--share); background: var(--blue); border-radius: 5px 5px 0 0; }
+.volume-count { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.volume-month { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+#volume-unknown { margin: 13px 0 0; }
 .tag { display: inline-block; font-size: 12px; color: #315d80; background: #e8f0f9; border-radius: 20px; padding: 4px 9px; white-space: nowrap; }
 .action-group { margin: 13px 0; }
 .action-group h3 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 650; }
@@ -128,6 +140,9 @@ footer { margin-top: 20px; }
   .kpi { padding: 12px; }
   .kpi strong { font-size: 29px; }
   .panel { padding: 17px; }
+  .volume-chart { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 6px; }
+  .volume-column { grid-template-rows: 90px auto; }
+  .volume-month { font-size: 12px; }
   .legend { grid-template-columns: 1fr; }
   .filters label { flex: 1 1 140px; min-width: 0; }
   .application-table { min-width: 0; }
@@ -142,7 +157,7 @@ footer { margin-top: 20px; }
   main { padding: 0; }
   .toolbar, .navigation, .filters, .pagination { display: none; }
   .panel, .kpi, .hero { break-inside: avoid; }
-  .hero, .kpi, .distribution, .meter, .pill { print-color-adjust: exact; }
+  .hero, .kpi, .distribution, .meter, .pill, .volume-bar { print-color-adjust: exact; }
   .grid { display: block; }
   .panel { margin-block: 10px; }
   .table-wrap { overflow: visible; }
