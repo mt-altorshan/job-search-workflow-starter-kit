@@ -2,7 +2,7 @@
 
 Version: **1.0.0-rc.8**. Prepared 18 December 2026. This candidate adds a live local application dashboard in English, German and Arabic, confirmed follow-up filtering, and recorded document downloads. Tracker schema 1.1 remains in use.
 
-Assessment: **validated on Windows, Ubuntu and Intel macOS** for the rc.8 dashboard source. Local tests, fictional demos, browser verification and package checks passed. GitHub's original rc.8 run passed all four Windows/Ubuntu jobs. Its Apple Silicon jobs were cancelled without a runner assignment. An isolated validation branch passed both Intel macOS jobs. The full matrix on the adjusted main workflow and testing with connected accounts remain pending.
+Assessment: **validated on Windows, Ubuntu and Intel macOS**. Local tests, fictional demos, browser verification and package checks passed. GitHub run 10 completed all six jobs on the adjusted main workflow. The previous Apple Silicon jobs were cancelled without a runner assignment. Live connected-account testing remains pending.
 
 ## Actual local results
 
@@ -38,7 +38,7 @@ The three skipped tests require actual symlink creation, which this Windows sand
 
 ## Remote CI evidence
 
-GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run 7 tested rc.7 commit `de374a4`. Run 8 tested the rc.8 dashboard commit `7c48b4c`. Run 9 tested the same dashboard source on the isolated Intel validation branch at commit `05cf566`, with only the runner matrix and corresponding package checksums adjusted.
+GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47680e0`. Runs 5–6 tested rc.6 commit `57a94c1`. Run 7 tested rc.7 commit `de374a4`. Run 8 tested the rc.8 dashboard commit `7c48b4c`. Run 9 tested the same dashboard source on the isolated Intel validation branch at commit `05cf566`, with only the runner matrix and corresponding package checksums adjusted. Run 10 tested the adjusted main workflow at commit `45f8ada`.
 
 | Run | Result | Scope |
 |---|---|---|
@@ -49,6 +49,7 @@ GitHub API status checked on 19 December 2026. Runs 3–4 tested rc.5 commit `47
 | [#7, rc.7 push](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/47414761824) | Failure overall | All four Windows/Ubuntu jobs passed. Both macOS jobs were cancelled with no executed steps |
 | [#8, rc.8 push](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50292376607) | Failure overall | All four Windows/Ubuntu jobs passed. Both Apple Silicon jobs were cancelled without an assigned runner |
 | [#9, rc.8 Intel macOS validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50294246256) | Success | Intel macOS 15: Python 3.10 and 3.12 passed every validation step |
+| [#10, rc.8 main validation](https://github.com/mt-altorshan/job-search-workflow-starter-kit/actions/runs/50474056000) | Success | All six Windows/Ubuntu/Intel macOS × Python 3.10/3.12 jobs passed |
 
 GitHub reported that macOS hosted runners could not acquire the jobs in run 4. The later successful runs retained the same operating systems.
 
@@ -80,7 +81,7 @@ The [first CV and replies demo](docs/DEMO.md) adds a returning job seeker with n
 
 - **Runtime:** Python 3.10+ for the optional tracker, release helpers and dashboard. A browser displays the dashboard. An agent may read `SKILL.md` without Python or native skills.
 - **Development:** Git enables ignore/tracked-file tests; tests report skips if Git is absent. Native-skill YAML validation uses the host's skill tooling, not a kit runtime dependency.
-- **CI:** Run the adjusted Windows, Ubuntu and Intel macOS matrix on the final rc.8 commit, including the dashboard tests and the existing fictional demos. Apple Silicon validation is available through a manual run.
+- **CI:** Run 10 passed the adjusted Windows, Ubuntu and Intel macOS matrix, including the dashboard tests and existing fictional demos. Apple Silicon validation remains available through a manual run.
 - **Connected accounts:** Use a dedicated test inbox and calendar to verify the real connector permissions and calendar writes. The local demo uses simulated account operations.
 - **Security boundary:** Deny-by-default Git rules reduce mistakes; deliberate force-adds, private text pasted into allowed files, hostile workspace owners or compromised tools remain outside that guarantee. Backups are private and unencrypted; retention is manual. Atomic-update guarantees assume cooperative writers and a trusted local filesystem.
 - **Licensing:** MIT is included for the code, templates and workflow. Candidate documents are not included. Maintainer approval is still required before publication.
