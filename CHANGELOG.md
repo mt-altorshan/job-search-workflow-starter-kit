@@ -18,6 +18,7 @@
 - Keep tracker schema 1.1 and existing update, restore and backup procedures. The dashboard reads current state and recovers when the tracker is restored.
 - Add dashboard files to the public package allow-list and regenerate package integrity checks.
 - Add tests for confirmed-send filtering, read-only updates, restoration, and version-checked document downloads. Verify the three-language interface and live refresh in a local browser.
+- Use Intel macOS runners by default after recurring Apple Silicon runner allocation failures. Retain Apple Silicon as an option for manually triggered validation.
 
 ## 1.0.0-rc.7 — Unreleased
 

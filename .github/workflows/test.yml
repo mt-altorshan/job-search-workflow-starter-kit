@@ -1,5 +1,16 @@
 name: Validate public starter kit
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS runner architecture
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-latest
 permissions:
   contents: read
 jobs:
@@ -7,7 +18,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - ${{ github.event.inputs.macos_runner || 'macos-15-intel' }}
         python: ['3.10', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
